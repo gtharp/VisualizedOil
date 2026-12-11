@@ -42,6 +42,26 @@ Nothing staged.
 
 ---
 
+## 2026-12-11 — Google Analytics 4 tag
+
+`index.html` 1.10.0 → **1.10.1** · `glossary.html` 1.3.2 → **1.3.3** ·
+`regulators/*.html` 1.2.0 → **1.2.1** (`montana.html` 1.2.4 → **1.2.5**) (patch)
+Files: `index.html` · `glossary.html` · all 12 `regulators/*.html` · `CHANGELOG.md`
+
+**Added**
+
+- Google Analytics 4 tag (measurement ID `G-55BTKL1YKB`) in the head of every page.
+  It loads only when the hostname is `visualizedoil.com`, so opening a file off disk
+  or a local preview never counts as a visit.
+
+**Notes**
+
+Cloudflare Web Analytics stays in place. The two run side by side: Cloudflare is
+cookieless and counts page views; GA4 adds engagement time, events and a link to
+Search Console. Page bodies are unchanged.
+
+---
+
 ## 2026-11-25 — Surface use: three real-case figures
 
 `index.html` 1.9.2 → **1.10.0** (minor)

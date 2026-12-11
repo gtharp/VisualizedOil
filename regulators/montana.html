@@ -2,10 +2,13 @@
 <!--
   ============================================================
   Oil, Visualized  ·  regulators/montana.html
-  Version:      1.2.4
-  Last updated: 2026-11-06
+  Version:      1.2.5
+  Last updated: 2026-12-11
+  This build (1.2.5): PATCH — Google Analytics 4 tag (G-55BTKL1YKB)
+      added to the head. Loads only on visualizedoil.com, so local
+      previews are not counted. Page body unchanged.
   State page: Montana. Board of Oil and Gas Conservation (MBOGC).
-  This build (1.2.0): MINOR. New page. The first state outside the
+  Prior build (1.2.0): MINOR. New page. The first state outside the
       ten biggest producers, and the first state page built as a
       full owner's guide: at-a-glance facts, ten things to know,
       an "if you know Texas" comparison, a check-stub waterfall
@@ -18,13 +21,13 @@
       Interactive pieces live in js/regulators.js (initWaterfall);
       new components in css/regulators.css under "DEEP STATE
       PAGE COMPONENTS".
-  This build (1.2.1): PATCH. Open items researched. Bluebird
+  Prior build (1.2.1): PATCH. Open items researched. Bluebird
       Energy cite filled in (2024 MT 10); Wicklund reporter cites
       added (383 Mont. 1, 367 P.3d 403); permit-life note updated
       with the Board's April 8, 2026 direction (no rule adopted);
       resident-withholding wording tightened. "Cite pending"
       tag retired.
-  This build (1.2.2): PATCH. Both remaining open items closed
+  Prior build (1.2.2): PATCH. Both remaining open items closed
       from the MCA 2025 text and DOR's live page. (1) The 0.3% is
       inside the 14.8% (15-36-304(7)); "Under review" tag removed
       from the waterfall note. (2) Withholding applies to every
@@ -32,14 +35,14 @@
       tag removed. Also: 6% history explained (DOR page still says
       6%), "remitter itself" exclusion added, exempt-org sworn
       report under 15-30-2539(2)(d) noted.
-  This build (1.2.3): PATCH. Updated from the rule text itself
+  Prior build (1.2.3): PATCH. Updated from the rule text itself
       (ARM 36.22.1242 and 42.17.601 to 42.17.605, supplied by the
       author): privilege and license tax at 60% from 4/1/26; what
       withholding covers; small-producer and Sept 15 notice rules;
       $166/month threshold; exempt-org letter steps with 30-day
       decision; credit claiming for trusts, K-1 owners; 1099 by
       Jan 31; production tax not creditable; two deadline rows.
-  This build (1.2.4): PATCH. ARM 36.22.604 checked against the
+  Prior build (1.2.4): PATCH. ARM 36.22.604 checked against the
       rule text: 6-month permit life confirmed (unamended since
       1995, no extension); last "Under review" tags removed; added
       the 10-day window to demand a hearing on a drilling permit.
@@ -50,10 +53,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (G-55BTKL1YKB). The tag loads only on visualizedoil.com,
+     so opening a file off disk or a local preview never counts as a visit. -->
+<script>
+  if (/(^|\.)visualizedoil\.com$/.test(location.hostname)) {
+    var gaTag = document.createElement('script');
+    gaTag.async = true;
+    gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-55BTKL1YKB';
+    document.head.appendChild(gaTag);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-55BTKL1YKB');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Montana royalty owners pay a 14.8% production tax from the first barrel, and the Board of Oil and Gas Conservation can force-pool you. A guide for owners who know Texas.">
-<meta name="version" content="1.2.4">
-<meta name="last-updated" content="2026-11-06">
+<meta name="version" content="1.2.5">
+<meta name="last-updated" content="2026-12-11">
 <title>Montana Oil and Gas Board Guide for Mineral Owners | Oil, Visualized</title>
 <link rel="canonical" href="https://visualizedoil.com/regulators/montana.html">
 <meta property="og:type" content="website">
@@ -942,7 +959,7 @@
 
     <p class="disc support-foot">Free to use, always. If it helped you, you can
       <a href="../index.html#t-support">support the site</a>. Thank you.</p>
-    <p class="disc foot-ver">Where to look it up v1.2.4 &middot; updated November 6, 2026</p>
+    <p class="disc foot-ver">Where to look it up v1.2.5 &middot; updated December 11, 2026</p>
   </div>
 </footer>
 

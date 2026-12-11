@@ -2,8 +2,11 @@
 <!--
   ============================================================
   Oil, Visualized  ·  regulators/louisiana.html
-  Version:      1.2.0
-  Last updated: 2026-11-06
+  Version:      1.2.1
+  Last updated: 2026-12-11
+  This build (1.2.1): PATCH — Google Analytics 4 tag (G-55BTKL1YKB)
+      added to the head. Loads only on visualizedoil.com, so local
+      previews are not counted. Page body unchanged.
   State page: Louisiana — Office of Conservation.
   Prior build (1.0.3): PATCH — meta description rewritten. All ten
       state pages shared one templated description with the state
@@ -24,7 +27,7 @@
       get a proper preview card (no og:image yet — none exists).
       JSON-LD name / dateModified updated to match. Page body
       unchanged.
-  This build (1.2.0): MINOR — no change to this page. Version
+  Prior build (1.2.0): MINOR — no change to this page. Version
       stamp moved so the section stays in sync after montana.html
       was added. The shared API decoder now includes Montana (25).
   NOTE: bump "Version" and "Last updated" on every commit.
@@ -33,10 +36,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (G-55BTKL1YKB). The tag loads only on visualizedoil.com,
+     so opening a file off disk or a local preview never counts as a visit. -->
+<script>
+  if (/(^|\.)visualizedoil\.com$/.test(location.hostname)) {
+    var gaTag = document.createElement('script');
+    gaTag.async = true;
+    gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-55BTKL1YKB';
+    document.head.appendChild(gaTag);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-55BTKL1YKB');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="In Louisiana the Commissioner draws the unit, not your lease. The unit order and its Exhibit A plat show your tract inside it, with an order number attached.">
-<meta name="version" content="1.2.0">
-<meta name="last-updated" content="2026-11-06">
+<meta name="version" content="1.2.1">
+<meta name="last-updated" content="2026-12-11">
 <title>Louisiana SONRIS Lookup for Mineral Owners | Oil, Visualized</title>
 <link rel="canonical" href="https://visualizedoil.com/regulators/louisiana.html">
 <meta property="og:type" content="website">
@@ -306,7 +323,7 @@
     
     <p class="disc support-foot">Free to use, always. If it helped you, you can
       <a href="../index.html#t-support">support the site</a> — thank you.</p>
-    <p class="disc foot-ver">Where to look it up v1.2.0 &middot; updated November 6, 2026</p>
+    <p class="disc foot-ver">Where to look it up v1.2.1 &middot; updated December 11, 2026</p>
   </div>
 </footer>
 

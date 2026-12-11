@@ -2,9 +2,12 @@
 <!--
   ============================================================
   Oil, Visualized  ·  index.html
-  Version:      1.10.0
-  Last updated: 2026-11-25
-  This build (1.10.0): MINOR — three real-case figures in
+  Version:      1.10.1
+  Last updated: 2026-12-11
+  This build (1.10.1): PATCH — Google Analytics 4 tag (G-55BTKL1YKB)
+      added to the head. Loads only on visualizedoil.com, so local
+      previews are not counted. Page body unchanged.
+  Prior build (1.10.0): MINOR — three real-case figures in
       Concept 05, all from the opinions' own facts: Getty's four
       pumping units drawn to scale against the 7-foot pivot pipe;
       Merriman's 40 acres with a He showed / He had to show
@@ -197,10 +200,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Google Analytics 4 (G-55BTKL1YKB). The tag loads only on visualizedoil.com,
+     so opening a file off disk or a local preview never counts as a visit. -->
+<script>
+  if (/(^|\.)visualizedoil\.com$/.test(location.hostname)) {
+    var gaTag = document.createElement('script');
+    gaTag.async = true;
+    gaTag.src = 'https://www.googletagmanager.com/gtag/js?id=G-55BTKL1YKB';
+    document.head.appendChild(gaTag);
+  }
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-55BTKL1YKB');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Free interactive diagrams that explain Texas mineral rights: surface vs. mineral estate, net mineral acres, leases, pooling, decimals and the royalty check.">
-<meta name="version" content="1.10.0">
-<meta name="last-updated" content="2026-11-25">
+<meta name="version" content="1.10.1">
+<meta name="last-updated" content="2026-12-11">
 <title>Texas Mineral Rights &amp; Royalties Explained | Oil, Visualized</title>
 <link rel="canonical" href="https://visualizedoil.com/">
 <meta property="og:type" content="website">
@@ -4325,7 +4342,7 @@
     <p class="disc support-foot">Own minerals outside Texas? <a href="regulators/index.html">Where to look it up</a>
       — the Railroad Commission's equivalent in the ten biggest producing states, and the one document to pull in each.</p>
     <p class="disc support-foot">Free to use, always. If it helped you, you can <a href="#top" data-goto-tab="t-support">support the site</a> — thank you.</p>
-    <p class="disc foot-ver">v1.10.0 · updated November 25, 2026</p>
+    <p class="disc foot-ver">v1.10.1 · updated December 11, 2026</p>
   </div>
 </footer>
 
