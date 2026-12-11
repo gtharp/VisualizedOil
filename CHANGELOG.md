@@ -53,12 +53,15 @@ Files: `index.html` · `glossary.html` · all 12 `regulators/*.html` · `CHANGEL
 - Google Analytics 4 tag (measurement ID `G-55BTKL1YKB`) in the head of every page.
   It loads only when the hostname is `visualizedoil.com`, so opening a file off disk
   or a local preview never counts as a visit.
+- A line in every footer, above the version stamp: "This site counts visits with
+  Google Analytics, which sets cookies, and Cloudflare Web Analytics, which does
+  not."
 
 **Notes**
 
 Cloudflare Web Analytics stays in place. The two run side by side: Cloudflare is
 cookieless and counts page views; GA4 adds engagement time, events and a link to
-Search Console. Page bodies are unchanged.
+Search Console. Page bodies are unchanged apart from the footer line.
 
 ---
 
