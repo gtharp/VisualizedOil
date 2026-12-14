@@ -42,6 +42,46 @@ Nothing staged.
 
 ---
 
+## 2026-12-14 — Dark mode
+
+`index.html` 1.10.1 → **1.11.0** · `glossary.html` 1.3.3 → **1.4.0** ·
+`regulators/*.html` 1.2.1 → **1.3.0** (`montana.html` 1.2.5 → **1.3.0**) (minor)
+Files: `css/base.css` · `css/concepts.css` · `css/glossary.css` ·
+`css/regulators.css` · `index.html` · `glossary.html` · all 12 `regulators/*.html` ·
+`CHANGELOG.md`
+
+**Added**
+
+- Dark mode on every page, following the device: when the phone, tablet or computer
+  is set to dark (or switches at sunset on Automatic), the site turns dark too.
+  There's no toggle. The browser's `prefers-color-scheme` setting drives it.
+- A dark palette in `css/base.css` that keeps the strata identity: warm near-black
+  paper, cream ink, and copper, teal, red and ochre lifted so they read on a dark
+  ground.
+- A dark-mode block at the end of `css/base.css` that recolors the inline SVG
+  diagrams (all of `index.html` and the regulator tile map). It matches the
+  `fill=""` / `stroke=""` attributes, including the ones `js/app.js` sets at run
+  time, so the markup and scripts didn't change.
+- `color-scheme` and `theme-color` meta tags in every page head, so the first
+  paint is already dark (no white flash) and Safari tints its toolbar to match.
+
+**Changed**
+
+- Hard-coded colors in the four stylesheets now use tokens. The new tokens are
+  `--ink-2`, `--ink-3`, `--ink-def`, `--ink-row`, `--on-accent`, `--big`,
+  `--sheet`, `--sheet-2`, `--sev-bg`, `--adv-bg`, `--mineral-deep`, `--grid`,
+  `--grid-soft` and `--tick`. Their light values are the old hex values, so light
+  mode is pixel-identical: all 21 page and tab screenshots match the previous build
+  exactly.
+
+**Notes**
+
+Adding a diagram: if it's drawn with the existing palette hexes, dark mode picks it
+up automatically. A new pale tint, or dark text on a pale tint, needs a line in the
+"DARK MODE · INLINE SVG" block of `css/base.css`.
+
+---
+
 ## 2026-12-11 — Google Analytics 4 tag
 
 `index.html` 1.10.0 → **1.10.1** · `glossary.html` 1.3.2 → **1.3.3** ·
