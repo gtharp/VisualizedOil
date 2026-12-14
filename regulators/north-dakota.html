@@ -2,9 +2,15 @@
 <!--
   ============================================================
   Oil, Visualized  ·  regulators/north-dakota.html
-  Version:      1.2.1
-  Last updated: 2026-12-11
-  This build (1.2.1): PATCH — Google Analytics 4 tag (G-55BTKL1YKB)
+  Version:      1.3.0
+  Last updated: 2026-12-14
+  This build (1.3.0): MINOR — dark mode. The page follows the
+      device: when a phone or computer is set to dark (or switches
+      at sunset on Automatic), the browser reports
+      prefers-color-scheme: dark and css/base.css swaps in a dark
+      palette, inline SVG diagrams included. No toggle. Head gains
+      color-scheme and theme-color meta tags. Light mode unchanged.
+  Prior build (1.2.1): PATCH — Google Analytics 4 tag (G-55BTKL1YKB)
       added to the head. Loads only on visualizedoil.com, so local
       previews are not counted. Footer gains one line saying the
       site uses Google Analytics (cookies) and Cloudflare Web
@@ -38,6 +44,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181713" media="(prefers-color-scheme: dark)">
 <!-- Google Analytics 4 (G-55BTKL1YKB). The tag loads only on visualizedoil.com,
      so opening a file off disk or a local preview never counts as a visit. -->
 <script>
@@ -54,8 +63,8 @@
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="North Dakota settles who owns what before a royalty check issues. The Industrial Commission&#x27;s spacing and pooling order for your section is where that happens.">
-<meta name="version" content="1.2.1">
-<meta name="last-updated" content="2026-12-11">
+<meta name="version" content="1.3.0">
+<meta name="last-updated" content="2026-12-14">
 <title>North Dakota NDIC Lookup for Mineral Owners | Oil, Visualized</title>
 <link rel="canonical" href="https://visualizedoil.com/regulators/north-dakota.html">
 <meta property="og:type" content="website">
@@ -327,7 +336,7 @@
     <p class="disc support-foot">Free to use, always. If it helped you, you can
       <a href="../index.html#t-support">support the site</a> — thank you.</p>
     <p class="disc">This site counts visits with Google Analytics, which sets cookies, and Cloudflare Web Analytics, which does not.</p>
-    <p class="disc foot-ver">Where to look it up v1.2.1 &middot; updated December 11, 2026</p>
+    <p class="disc foot-ver">Where to look it up v1.3.0 &middot; updated December 14, 2026</p>
   </div>
 </footer>
 

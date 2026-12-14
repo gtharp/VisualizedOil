@@ -34,6 +34,29 @@
   --confirm:#8A6A2E;   --confirm-bg:#F3EBDA;   /* read it carefully   */
   --flag:#A23A2A;      --flag-bg:#F5E6E3;      /* watch out           */
 
+  /* body-copy inks, a step softer than --ink */
+  --ink-2:#322f29;     /* ledes, readouts, captions   */
+  --ink-3:#3a372f;     /* card and term descriptions  */
+  --ink-def:#2a2823;   /* dictionary definitions      */
+  --ink-row:#4a473e;   /* dictionary detail rows      */
+
+  /* light text on the solid mineral / teal fills — stays light in
+     both schemes, where --paper flips to dark */
+  --on-accent:#F4F2EC;
+
+  /* concept-page odds and ends */
+  --big:#C0613A;                 /* Concept 07's big-tract colour  */
+  --sheet:#FBFAF6;               /* check-stub paper               */
+  --sheet-2:#F0EDE3;             /* check-stub net row             */
+  --sev-bg:#EAF0F5;              /* severance tax card header      */
+  --adv-bg:#F5EFE2;              /* ad valorem tax card header     */
+  --mineral-deep:#16241f;        /* support button hover           */
+  --grid:rgba(0,0,0,.025);       /* graph-paper lines behind stages */
+  --grid-soft:rgba(0,0,0,.02);
+  --tick:rgba(27,26,23,.28);
+
+  color-scheme:light dark;
+
   --radius:10px;
   --radius-lg:16px;
 
@@ -46,6 +69,55 @@
   --mono:"JetBrains Mono", ui-monospace, monospace;
 
   --maxw:1180px;
+}
+
+/* ============ DARK MODE ============
+   No toggle: the site follows the device. When the phone, tablet or
+   computer is set to dark (or switches at sunset on "Automatic"),
+   the browser reports prefers-color-scheme: dark and these values
+   replace the ones above. Same strata identity, lit for night —
+   warm near-black paper, cream ink, accents lifted so they read on
+   a dark ground. Inline SVG colours are remapped at the end of this
+   file. */
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#181713;
+    --paper-2:#211F1A;
+    --ink:#ECE8DE;
+    --muted:#A29D91;
+    --hair:#36332C;
+    --hair-2:#4A463D;
+
+    --surface:#C8A45E;
+    --surface-lite:#4A3F27;
+    --mineral:#3F6A5F;
+    --mineral-lite:#22302C;
+
+    --carl:#C77C49;
+    --susan:#3D97A0;
+
+    --survey:#D9654F;
+
+    --know:#AEBDB7;      --know-bg:#232B28;
+    --forc:#62C08F;      --forc-bg:#18291F;
+    --confirm:#D6B26B;   --confirm-bg:#2F2717;
+    --flag:#E8806B;      --flag-bg:#35201B;
+
+    --ink-2:#D9D4C8;
+    --ink-3:#CCC6B8;
+    --ink-def:#E0DBD0;
+    --ink-row:#B8B2A5;
+
+    --big:#D3754C;
+    --sheet:#1E1C18;
+    --sheet-2:#2A2722;
+    --sev-bg:#1D2A30;
+    --adv-bg:#2E2618;
+    --mineral-deep:#4F7D71;
+    --grid:rgba(255,255,255,.035);
+    --grid-soft:rgba(255,255,255,.03);
+    --tick:rgba(236,232,222,.35);
+  }
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -105,7 +177,7 @@ header.site{
   text-decoration:none;border:1px solid var(--hair-2);border-radius:20px;padding:.42rem .85rem;
   transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
 .navlink:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.navlink[aria-current="page"]{background:var(--mineral);color:var(--paper);border-color:var(--mineral)}
+.navlink[aria-current="page"]{background:var(--mineral);color:var(--on-accent);border-color:var(--mineral)}
 
 /* ============ HERO ============ */
 .hero{padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(1.5rem,3vw,2.5rem)}
@@ -116,7 +188,7 @@ header.site{
   line-height:1.02;letter-spacing:-.025em;max-width:18ch;
 }
 .hero h1 em{font-style:normal;color:var(--survey)}
-.hero p.lede{font-size:clamp(1.06rem,1rem + .4vw,1.3rem);max-width:54ch;margin-top:1.3rem;color:#322f29}
+.hero p.lede{font-size:clamp(1.06rem,1rem + .4vw,1.3rem);max-width:54ch;margin-top:1.3rem;color:var(--ink-2)}
 
 /* Reference pages (clause dictionary, regulator pages) run a smaller
    hero than the concept curriculum — more page below the fold. */
@@ -164,7 +236,7 @@ footer.site .disc{max-width:66ch;font-family:var(--body);font-size:.86rem;margin
 @media(min-width:620px){.glossary{grid-template-columns:1fr 1fr}}
 .term{border:1px solid var(--hair);border-left:4px solid var(--surface);border-radius:0 var(--radius) var(--radius) 0;background:var(--paper-2);padding:.9rem 1.1rem}
 .term .t{display:block;font-family:var(--display);font-weight:700;font-size:1rem;margin-bottom:.2rem}
-.term .d{display:block;font-size:.92rem;color:#3a372f;line-height:1.5}
+.term .d{display:block;font-size:.92rem;color:var(--ink-3);line-height:1.5}
 
 /* ============ FOOTER LINKS & VERSION STAMP ============ */
 .support-foot{font-style:normal!important;margin-top:.9rem}
@@ -177,4 +249,64 @@ footer.site .disc{max-width:66ch;font-family:var(--body);font-size:.86rem;margin
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* ============ DARK MODE · INLINE SVG ============
+   The diagrams in index.html and the tile map in regulators/ carry
+   their colours as fill="" / stroke="" attributes (js/app.js sets
+   some of them at run time too). A CSS property beats a presentation
+   attribute, so in dark mode these selectors swap the light palette
+   for the dark one — no change to the markup or the scripts. Solid
+   accent fills (copper, teal, red, ochre, slate) stay as they are:
+   they already read on a dark ground, and their white labels with
+   them. What moves: the paper and its tints, ink and grey text,
+   hairlines, and the dark-coloured labels that sat on pale tints. */
+@media (prefers-color-scheme: dark){
+  /* paper and paper tints */
+  svg [fill="#F4F2EC" i]{fill:var(--paper)}
+  svg [fill="#FBFAF6" i]{fill:var(--sheet)}
+  svg [fill="#ECE9DF" i]{fill:var(--paper-2)}
+  svg [fill="#E7D3A8" i]{fill:var(--surface-lite)}
+  svg :not(text)[fill="#DBE3DE" i], svg [fill="#E3E7DF" i]{fill:var(--mineral-lite)}
+  svg [fill="#DCEAE4" i], svg [fill="#E1EDE9" i]{fill:#1C2F2B}
+  svg [fill="#EDE4D2" i], svg [fill="#F0E4CE" i]{fill:#2E271B}
+  svg [fill="#F5E6E3" i]{fill:var(--flag-bg)}
+
+  /* ink, greys, hairlines */
+  svg [fill="#1B1A17" i]{fill:var(--ink)}
+  svg [stroke="#1B1A17" i], svg [stroke="#000" i]{stroke:var(--ink)}
+  svg [fill="#3A372F" i]{fill:var(--ink-3)}
+  svg [fill="#5A5648" i]{fill:var(--ink-row)}
+  svg [fill="#6B675E" i]{fill:var(--muted)}
+  svg [stroke="#6B675E" i]{stroke:var(--muted)}
+  svg [fill="#C7C1B2" i]{fill:var(--hair-2)}
+  svg [stroke="#C7C1B2" i]{stroke:var(--hair-2)}
+  svg [stroke="#D8D3C7" i], svg [stroke="#E4E1D8" i]{stroke:var(--hair)}
+
+  /* slate: lift the blocks a touch off the dark paper; slate lines
+     and slate text (drawn for a light ground) go light */
+  svg :is(rect,path,circle,g:not([font-family]))[fill="#243A35" i]{fill:#2E4A43}
+  svg [stroke="#243A35" i]{stroke:#7FA49A}
+  svg :is(text,g[font-family])[fill="#243A35" i], svg text[fill="#0F2E28" i]{fill:#A9C7BE}
+
+  /* accent-coloured labels and lines: use the lifted dark tokens */
+  svg :is(text,g[font-family])[fill="#A23A2A" i]{fill:var(--survey)}
+  svg [stroke="#A23A2A" i]{stroke:var(--survey)}
+  svg :is(text,g[font-family])[fill="#2F7E86" i]{fill:var(--susan)}
+  svg [stroke="#2F7E86" i]{stroke:var(--susan)}
+  svg :is(text,g[font-family])[fill="#1D7A52" i]{fill:var(--forc)}
+  svg text[fill="#8A6A2E" i], svg [stroke="#8A6A2E" i]{fill:var(--confirm);stroke:var(--confirm)}
+  svg text[fill="#8A6A2E" i]{stroke:none}
+
+  /* brown labels stay dark on solid ochre, go light on the pale-ochre
+     tints that just turned dark */
+  svg [fill="#E7D3A8" i] ~ text[fill="#3A2C10" i],
+  svg [fill="#E7D3A8" i] ~ text[fill="#5A4516" i],
+  svg [fill="#EDE4D2" i] ~ text[fill="#3A2C10" i],
+  svg [fill="#F0E4CE" i] ~ text[fill="#3A2C10" i],
+  svg [fill="var(--surface-lite)"] ~ text[fill="#3A2C10" i]{fill:var(--confirm)}
+
+  /* regulator tile map: grey state labels on the slate-tint tiles */
+  svg text[fill="#4C5C56" i]{fill:var(--know)}
+  svg text[fill="#A8A294" i]{fill:var(--muted)}
 }
