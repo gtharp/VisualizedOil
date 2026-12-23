@@ -42,6 +42,29 @@ Nothing staged.
 
 ---
 
+## 2026-12-23: State pages checked against statutes and agency sites
+
+`regulators/` 2.0.0 → **2.0.1** (patch) on the hub, Louisiana, Oklahoma, Colorado,
+Pennsylvania, West Virginia and Wyoming
+Files: those seven pages · `ROADMAP.md` · `CHANGELOG.md`
+
+**Fixed**
+
+- Louisiana: the Office of Conservation is now part of the Department of Conservation
+  and Energy (Act 458 of 2025, effective October 1, 2025), and the Commissioner's powers
+  belong to its secretary. Name, site link and wording updated. The ten-year rule now
+  mentions the exception for government-owned land, and that North Dakota and Ohio have
+  twenty-year dormant mineral laws.
+- Oklahoma: a pooling order lists the owners being pooled, not every owner in the unit.
+- Colorado: one rename (2023), not two. Added the 45% threshold for pooling.
+- Pennsylvania: state law guarantees a one-eighth royalty, so the lease is not the only
+  thing that governs pay. The 1961 law reaches wells deeper than both the Onondaga and
+  3,800 feet, which can include the Utica.
+- West Virginia: unit applications are filed with the Oil and Gas Conservation Commission.
+- Wyoming: removed the claim that it is the only state with a guide for mineral owners.
+
+---
+
 ## 2026-12-23: Legal wording checked against the sources
 
 `index.html` 2.0.0 → **2.0.1** · `regulators/ohio.html` 2.0.0 → **2.0.1** ·
