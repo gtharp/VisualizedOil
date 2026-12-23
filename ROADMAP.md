@@ -56,7 +56,7 @@ material lives, so the ladder never has to stop and explain another jurisdiction
   support links also sit in the global footer and at the foot of Concept 01
 - **Versioning** — every page carries its own version, in three places each (header
   comment, meta tags, footer line). Current: `index.html` **v2.0.1**, `glossary.html` and
-  `regulators/` **v2.0.0** (Ohio and Montana at **v2.0.1**). The scheme is in build conventions below; the
+  `regulators/` **v2.0.0** or **v2.0.1** (each page's stamp is right). The scheme is in build conventions below; the
   history is in [`CHANGELOG.md`](./CHANGELOG.md)
 - **Wellbore gallery** — in progress; three diagrams ready to feature, not yet built
   into the site
@@ -244,8 +244,8 @@ breaking the rule that each concept assumes only the ones above it.
 | Texas | Railroad Commission of Texas | W-1 drilling permit + plat, then P-16 acreage designation |
 | Pennsylvania | DEP Office of Oil and Gas Management | *No state unit plat exists* — DEP well record, then the recorded declaration of pooling at the county |
 | New Mexico | Oil Conservation Division (EMNRD) | Form C-102, Well Location and Acreage Dedication Plat |
-| Louisiana | Office of Conservation (DENR) | The unit order and its Exhibit A plat, via SONRIS |
-| Oklahoma | Oklahoma Corporation Commission | The spacing/pooling order — it names every owner in the unit |
+| Louisiana | Department of Conservation and Energy | The unit order and its Exhibit A plat, via SONRIS |
+| Oklahoma | Oklahoma Corporation Commission | The spacing/pooling order — it names the owners being pooled |
 | North Dakota | NDIC Oil and Gas Division | The Industrial Commission spacing and pooling order |
 | West Virginia | WVDEP Office of Oil and Gas | The horizontal well unitization application (§22C-9-7a) |
 | Colorado | Energy & Carbon Management Commission | COGIS well record + the drilling and spacing unit order |
@@ -292,8 +292,8 @@ breaking the rule that each concept assumes only the ones above it.
 - [ ] Consider a **Kansas / Utah** short list for the same reason. *Montana shipped
       2026-11-06 as a full owner's guide, so the open question is whether the next
       additions follow that deep format or the one-document lookup the ten use*
-- [ ] Watch for **agency renames**. Colorado renamed twice in five years and Louisiana's
-      department changed name in 2024; a rename silently breaks both the copy and the links
+- [ ] Watch for **agency renames**. Colorado renamed in 2023 and Louisiana's
+      department in 2024 and again in October 2025; a rename silently breaks both the copy and the links
 - [ ] Once traffic data exists, see which state pages earn attention and **deepen those**
       (a worked example per state would be the natural next layer). Montana is the
       template: its components are already generic and reusable
