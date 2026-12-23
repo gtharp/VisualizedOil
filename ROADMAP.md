@@ -55,8 +55,8 @@ material lives, so the ladder never has to stop and explain another jurisdiction
   and offers an optional Venmo donation (embedded QR + payment link, `@George-Tharp`);
   support links also sit in the global footer and at the foot of Concept 01
 - **Versioning** — every page carries its own version, in three places each (header
-  comment, meta tags, footer line). Current: `index.html` **v1.10.0**, `glossary.html`
-  **v1.3.2**, `regulators/` **v1.2.0** (Montana at **v1.2.4** after its patch run). The scheme is in build conventions below; the
+  comment, meta tags, footer line). Current: **v2.0.0** across `index.html`,
+  `glossary.html` and `regulators/`. The scheme is in build conventions below; the
   history is in [`CHANGELOG.md`](./CHANGELOG.md)
 - **Wellbore gallery** — in progress; three diagrams ready to feature, not yet built
   into the site
@@ -409,18 +409,24 @@ options, lightest first:
 
 ## Build conventions (so the site stays consistent)
 
-- **Visual language:** geological strata palette — ochre surface over petroleum-slate
-  minerals; survey-red used only for markers and the active state.
+- **Visual language:** clear morning over a field. Pale sky page, white cards, honey
+  surface over deep-blue minerals, blue for links and the active control. Survey-red is
+  for markers and warnings only. Soft shadows and round corners, no colored side borders.
+  Tokens live in `css/base.css`; dark mode is the same land at night.
+- **Voice:** plain and direct, the way you'd explain it to an owner across a table. Short
+  sentences, contractions, "I" where it's George talking. No em dashes, no "it's not X,
+  it's Y," no drumroll before the point.
+- **Motion:** `js/motion.js` handles all of it. Things may move when the reader scrolls to
+  them, once. Never hide content without the script, and honor reduced motion.
 - **Content pattern per concept:** hero hook → "Start here" plain-English definitions
   as glossary cards → one clear visual (toggle, stepper, slider, or comparison — never
-  compound) → a 2-column "why it matters" → a "point that trips everyone up" callout.
+  compound) → a 2-column "why it matters" → an "A common mix-up" callout.
 - **Two synchronized views per spatial concept:** a *cross-section* (side) and a
   *plan view* (top-down plat), toggled by the same control, where relevant. Landmen
   think in both.
 - **Undivided interest** is always shown as a labeled *share meter*, never as a
   physically partitioned region — and captioned as undivided.
-- **Every concept ends with a ledger, table, or worked number** (mono font) so the
-  numbers are explicit, not just implied by the picture.
+- **Every concept ends with a ledger, table, or worked number** so the numbers are explicit, not just implied by the picture.
 - **Gallery diagrams** follow the same house style and are built as scalable SVG where
   possible, so they stay crisp at any print size; each carries a short caption and the
   well's significance.

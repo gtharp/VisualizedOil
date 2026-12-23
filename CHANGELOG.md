@@ -16,9 +16,9 @@ because they ship independently:
 
 | Stream | Versioned in | Footer stamp reads |
 |---|---|---|
-| `index.html` | header comment + `<meta name="version">` + footer line | `v1.10.0 · updated …` |
-| `glossary.html` | same three places | `Dictionary v1.3.2 · updated …` |
-| `regulators/*.html` | same three places; the pages move together on a minor, and a single page can take its own patches (Montana is at 1.2.4 while the rest sit at 1.2.0) | `Where to look it up v1.2.0 · updated …` |
+| `index.html` | header comment + `<meta name="version">` + footer line | `v2.0.0 · updated …` |
+| `glossary.html` | same three places | `Dictionary v2.0.0 · updated …` |
+| `regulators/*.html` | same three places; the pages move together on a minor, and a single page can take its own patches (Montana once ran to 1.2.4 while the rest sat at 1.2.0) | `Where to look it up v2.0.0 · updated …` |
 
 So entries are grouped by **date**, and each names the page versions it moved and
 the files it touched. Stylesheets and scripts (`css/`, `js/`) carry no version of
@@ -39,6 +39,57 @@ differently, Changed.
 ## Unreleased
 
 Nothing staged.
+
+---
+
+## 2026-12-23: Redesign, rewrite, and scroll motion
+
+`index.html` 1.11.0 → **2.0.0** · `glossary.html` 1.4.0 → **2.0.0** ·
+`regulators/*.html` 1.3.0 → **2.0.0** (major)
+Files: all four stylesheets · `js/motion.js` (new) · `js/app.js` · `js/glossary.js` ·
+`js/regulators.js` · `index.html` · `glossary.html` · all 12 `regulators/*.html` ·
+`favicon.svg` · `sitemap.xml` · `ROADMAP.md` · `CHANGELOG.md`
+
+**Added**
+
+- `js/motion.js`, loaded last on every page. Sections and cards rise in as they
+  arrive, bars pour in from the left, table rows slide in one after another, and
+  timelines fill in as you read down them. A thin bar under the header shows how
+  far down the page you are.
+- A scroll scene at the top of Concept 01. The ground comes apart as you scroll:
+  the surface lifts off the minerals, the minerals split into the West 80 and East
+  80, then it closes back up and a well gets drilled. At night (dark mode) the sun
+  is a moon.
+- A production ranking on the regulator hub that starts alphabetical and sorts
+  itself when you reach it. Same EIA figures the state cards already carried. The
+  tile map also puts itself together on arrival.
+- An "Up next" card at the foot of each concept that opens the next one.
+
+**Changed**
+
+- New palette in `css/base.css`: pale sky page, white cards, honey topsoil, deep
+  blue minerals, with apricot and teal for the two owners. Dark mode is the same
+  land at night. Every inline SVG color was swapped to match, along with the
+  dark-mode selectors that remap them.
+- New type: Nunito for headings, Nunito Sans for text and labels. JetBrains Mono is
+  now only for figures. Most of the small all-caps labels are sentence case and
+  bigger.
+- Cards have soft shadows and round corners in place of outlines and colored left
+  borders. The graph-paper backgrounds are gone.
+- Copy rewritten on every page to be plainer and shorter. No em dashes left in
+  anything a reader sees. Several headlines changed. Figures, statutes, case cites,
+  form numbers and clause numbers did not.
+- "The point that trips everyone up" is now "A common mix-up."
+
+**Fixed**
+
+- Concept 02, step 1 drew a line down the middle of what it called one tract.
+- Lease timeline dots sat a few pixels off their line.
+- The dictionary's toolbar was inset twice, so it didn't line up with the cards.
+- The "Redflag" filter now reads "Red flags."
+
+**Notes.** All motion is off when the device asks for reduced motion, and with
+JavaScript off the scroll scene is a still picture with its captions listed below.
 
 ---
 

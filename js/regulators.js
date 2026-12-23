@@ -41,7 +41,7 @@
      99,999 well numbers under code 029 and was given a second
      county code, 030.                                          */
   const STATES = [
-    { c: "04", n: "California", label: "county", co: [["029", "Kern"], ["030", "Kern — second block"], ["111", "Ventura"]] },
+    { c: "04", n: "California", label: "county", co: [["029", "Kern"], ["030", "Kern (second block)"], ["111", "Ventura"]] },
     { c: "05", n: "Colorado", label: "county", co: [["123", "Weld"], ["045", "Garfield"], ["001", "Adams"], ["067", "La Plata"]] },
     { c: "17", n: "Louisiana", label: "parish", co: [["031", "DeSoto"], ["081", "Red River"], ["015", "Bossier"], ["017", "Caddo"]] },
     { c: "30", n: "New Mexico", label: "county", co: [["025", "Lea"], ["015", "Eddy"], ["045", "San Juan"], ["005", "Chaves"]] },
@@ -115,11 +115,11 @@
       const isAnchor = s.c === ANCHOR.state && co[0] === ANCHOR.county;
 
       el.read.innerHTML = isAnchor
-        ? "The <b>34,156th</b> well assigned a number in <b>" + place + "</b> — " + e.t + "." +
+        ? "The <b>34,156th</b> well assigned a number in <b>" + place + "</b>. " + e.t + "." +
           '<span class="who">This one is real: ' + ANCHOR_NAME +
           ", the horseshoe well in the diagram gallery</span>"
-        : "Read as: the <b>34,156th</b> well assigned a number in <b>" + place + "</b> — " + e.t + "." +
-          '<span class="who">Illustrative — only the state and ' + s.label +
+        : "Read as: the <b>34,156th</b> well assigned a number in <b>" + place + "</b>. " + e.t + "." +
+          '<span class="who">Illustrative. Only the state and ' + s.label +
           " codes change as you step through</span>";
     };
 

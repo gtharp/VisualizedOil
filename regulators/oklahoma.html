@@ -2,9 +2,12 @@
 <!--
   ============================================================
   Oil, Visualized  ·  regulators/oklahoma.html
-  Version:      1.3.0
-  Last updated: 2026-12-14
-  This build (1.3.0): MINOR — dark mode. The page follows the
+  Version:      2.0.0
+  Last updated: 2026-12-23
+  This build (2.0.0): MAJOR: redesign and rewrite. New palette,
+      type and card style, scroll motion from js/motion.js, and
+      plainer copy. Facts, forms and citations unchanged.
+  Prior build (1.3.0): MINOR — dark mode. The page follows the
       device: when a phone or computer is set to dark (or switches
       at sunset on Automatic), the browser reports
       prefers-color-scheme: dark and css/base.css swaps in a dark
@@ -32,7 +35,7 @@
   Prior build (1.1.1): PATCH — search snippet. <title> rewritten to
       lead with the search term and fit ~60 characters; Open Graph
       (og:*) and twitter:card "summary" tags added so shared links
-      get a proper preview card (no og:image yet — none exists).
+      get a proper preview card (no og:image yet: none exists).
       JSON-LD name / dateModified updated to match. Page body
       unchanged.
   Prior build (1.2.0): MINOR — no change to this page. Version
@@ -45,8 +48,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F4F2EC" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#181713" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F9F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131C22" media="(prefers-color-scheme: dark)">
 <!-- Google Analytics 4 (G-55BTKL1YKB). The tag loads only on visualizedoil.com,
      so opening a file off disk or a local preview never counts as a visit. -->
 <script>
@@ -62,20 +65,20 @@
   gtag('config', 'G-55BTKL1YKB');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address — free, and the best of the ten.">
-<meta name="version" content="1.3.0">
-<meta name="last-updated" content="2026-12-14">
+<meta name="description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address. It is free, and the best of the ten.">
+<meta name="version" content="2.0.0">
+<meta name="last-updated" content="2026-12-23">
 <title>Oklahoma Corporation Commission Lookup | Oil, Visualized</title>
 <link rel="canonical" href="https://visualizedoil.com/regulators/oklahoma.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Oil, Visualized">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Oklahoma Corporation Commission Lookup">
-<meta property="og:description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address — free, and the best of the ten.">
+<meta property="og:description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address. It is free, and the best of the ten.">
 <meta property="og:url" content="https://visualizedoil.com/regulators/oklahoma.html">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Oklahoma Corporation Commission Lookup">
-<meta name="twitter:description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address — free, and the best of the ten.">
+<meta name="twitter:description" content="An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address. It is free, and the best of the ten.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <script type="application/ld+json">
   {
@@ -86,7 +89,7 @@
         "@id": "https://visualizedoil.com/#website",
         "url": "https://visualizedoil.com/",
         "name": "Oil, Visualized",
-        "alternateName": "Oil, Visualized — the mineral estate, drawn",
+        "alternateName": "Oil, Visualized: the mineral estate, drawn",
         "description": "A free educational site explaining Texas oil and gas mineral ownership, royalty and lease concepts to mineral and royalty owners, using interactive diagrams.",
         "inLanguage": "en-US",
         "publisher": {
@@ -114,8 +117,8 @@
         "@id": "https://visualizedoil.com/regulators/oklahoma.html#webpage",
         "url": "https://visualizedoil.com/regulators/oklahoma.html",
         "name": "Oklahoma Corporation Commission Lookup | Oil, Visualized",
-        "description": "An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address — free, and the best of the ten.",
-        "dateModified": "2026-11-02",
+        "description": "An Oklahoma Corporation Commission pooling order names every mineral owner in the drilling unit and their last known address. It is free, and the best of the ten.",
+        "dateModified": "2026-12-23",
         "isPartOf": {
           "@id": "https://visualizedoil.com/#website"
         },
@@ -183,7 +186,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Spectral:ital,wght@0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito+Sans:ital,opsz,wght@0,6..12,400..700;1,6..12,400..700&family=Nunito:wght@600..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/regulators.css">
 </head>
@@ -216,14 +219,14 @@
   <div class="hero compact">
     <p class="eyebrow">No. 5 of ten &middot; API state code 35</p>
     <h1>Oklahoma: the <em>OCC</em>.</h1>
-    <p class="lede">Oklahoma Corporation Commission, Oil and Gas Conservation Division — the agency that decides where wells go in Oklahoma.
-      Here is what it holds, what it doesn't, and the one document worth your afternoon.</p>
+    <p class="lede">Oklahoma Corporation Commission, Oil and Gas Conservation Division. It decides where wells go in Oklahoma.
+      Here is what they have, what they don't, and the one document I would pull first.</p>
   </div>
 
-  <div class="section" style="border-top:0;padding-top:1rem">
+  <div class="section">
     <p class="kicker">The agency</p>
     <h2>Where it came from</h2>
-    <p>Like Texas, Oklahoma's oil and gas regulator is an elected utility commission that grew into the job — it began regulating oil and gas in 1914. Spacing orders started addressing owners who could not agree in 1935, and pooling in something close to its modern form began in 1947.</p>
+    <p>Like Texas, Oklahoma's oil and gas regulator is an elected utility commission that grew into the job. It began regulating oil and gas in 1914. Spacing orders started addressing owners who could not agree in 1935, and pooling in something close to its modern form began in 1947.</p>
 
     <dl class="facts">
       <div class="frow"><dt>Agency</dt><dd><b>Oklahoma Corporation Commission, Oil and Gas Conservation Division</b></dd></div>
@@ -231,9 +234,9 @@
       <div class="frow"><dt>Also worth knowing</dt><dd>Began regulating oil and gas in 1914</dd></div>
       <div class="frow"><dt>Website</dt><dd><a href="https://oklahoma.gov/occ/divisions/oil-gas.html" rel="noopener">oklahoma.gov/occ/divisions/oil-gas.html</a></dd></div>
       <div class="frow"><dt>Main plays</dt><dd>Anadarko · SCOOP · STACK · Arkoma</dd></div>
-      <div class="frow"><dt>API state code</dt><dd><b>35</b> — every well number in the state starts with it</dd></div>
+      <div class="frow"><dt>API state code</dt><dd><b>35</b>. Every well number in the state starts with it.</dd></div>
       <div class="frow"><dt>Pooling / unitization</dt><dd>Forced pooling: heavily used</dd></div>
-      <div class="frow"><dt>Ad valorem on minerals</dt><dd>Ad valorem: no &mdash; confirm the current treatment locally</dd></div>
+      <div class="frow"><dt>Ad valorem on minerals</dt><dd>Ad valorem: no (confirm the current treatment locally)</dd></div>
       <div class="frow"><dt>Records access</dt><dd>Free</dd></div>
       <div class="frow"><dt>Deeds &amp; leases at</dt><dd>County Clerk</dd></div>
       <div class="frow"><dt>Production rank</dt><dd>No. 5 of the ten, at roughly 628 MMBOE a year (EIA, 2023, 6:1)</dd></div>
@@ -252,16 +255,16 @@
         <p class="k">Oklahoma &middot; start here</p>
         <h3>The spacing and pooling order for your section</h3>
       </div>
-      <p class="pb-why">This is the best single document any of the ten states produces for a mineral owner, and it is free. When an operator force-pools a drilling unit, the resulting order lists the names and last known addresses of every mineral owner in that unit — including owners the operator could not locate. If you are trying to find yourself, or a relative, in a unit, start here.</p>
+      <p class="pb-why">This is the best document any of the ten states produces for a mineral owner, and it's free. When an operator force-pools a drilling unit, the resulting order lists the names and last known addresses of every mineral owner in that unit, including owners the operator could not locate. If you are trying to find yourself, or a relative, in a unit, start here.</p>
       <ol>
         <li>Open the <b>OCC Well Data Finder</b> and locate your section by legal description, or find the well by name, API number or operator.</li>
-        <li>Search the <b>case filing system</b> for cases covering your section — spacing, pooling, increased density and location exception are the four that matter.</li>
-        <li>Pull the <b>pooling order</b> and read the owner list. Check whether your name, or an ancestor's, appears — and whether the address they used is current.</li>
+        <li>Search the <b>case filing system</b> for cases covering your section. Spacing, pooling, increased density and location exception are the four that matter.</li>
+        <li>Pull the <b>pooling order</b> and read the owner list. Check whether your name, or an ancestor's, appears, and whether the address they used is current.</li>
         <li>Use the <b>imaging system</b> for the well documents themselves, including <b>Form 1002A</b>, the completion report.</li>
-        <li>If you were pooled and never paid, check the <b>Mineral Owners Escrow Account</b> — that is where unclaimed proceeds from pooling orders are held.</li>
+        <li>If you were pooled and never paid, check the <b>Mineral Owners Escrow Account</b>. That's where unclaimed proceeds from pooling orders are held.</li>
       </ol>
     </div>
-    <p class="verify">Filings and cases from before 21 March 2022 live in the legacy case and archived document systems rather than the current one — if a search comes back empty for an older well, look there before concluding nothing exists.</p>
+    <p class="verify">Filings and cases from before 21 March 2022 live in the legacy case and archived document systems rather than the current one. If a search comes back empty for an older well, look there before you give up.</p>
   </div>
 
   <div class="section">
@@ -270,17 +273,17 @@
     <div class="links">
       <div class="lnk"><span class="n">OCC Well Data Finder</span><span class="d">A GIS map of every well under Commission jurisdiction.</span></div>
       <div class="lnk"><span class="n">Database search &amp; imaged documents</span><span class="d">Well records by operator, API, legal location or county.</span></div>
-      <div class="lnk"><span class="n">Mineral Owners Escrow Account</span><span class="d">Unclaimed money from forced pooling — searchable, and genuinely worth checking.</span></div>
+      <div class="lnk"><span class="n">Mineral Owners Escrow Account</span><span class="d">Unclaimed money from forced pooling. It's searchable and worth checking.</span></div>
       <div class="lnk"><span class="n">Active operator directory</span><span class="d">Operator contact details and operator numbers, which other OCC searches want as input.</span></div>
     </div>
-    <p class="verify">Named here rather than linked directly, because deep links into state
-      records systems break more often than the systems do. Search the name from
+    <p class="verify">I name these instead of linking them because deep links into state records systems break all
+      the time. Search the name from
       <a href="https://oklahoma.gov/occ/divisions/oil-gas.html" rel="noopener">oklahoma.gov/occ/divisions/oil-gas.html</a>.</p>
   </div>
 
   <div class="section">
     <p class="kicker">Where it differs from Texas</p>
-    <h2>Not the same as the RRC</h2>
+    <h2>How it compares to the RRC</h2>
     <p>Oklahoma force-pools routinely, and the order names owners. Texas pools mostly by lease clause, and no comparable public list of owners is generated.</p>
   </div>
 
@@ -291,15 +294,14 @@
       <div>
         <h3>Your legal description</h3>
         <p>Every search on Oklahoma's system wants to know <em>where</em>, and none of them
-          accept a street address as the real answer. Get the section, township and range — or
-          the survey and abstract — off your deed or an old check stub before you open the
-          website. Without it you are guessing.</p>
+          accept a street address as the real answer. Get the section, township and range (or the survey and abstract) off your deed or an old check stub before you open the
+          website. Without it you're guessing.</p>
       </div>
       <div>
         <h3>The API number, once you find it</h3>
         <p>Every Oklahoma well number begins <b class="mono">35</b>. Once you have a
-          well's full API number, write it down: it is the key that works in the state system,
-          in FracFocus, and in every commercial database — and it never changes.
+          well's full API number, write it down. It works in the state system, in FracFocus, and in every commercial database,
+          and it never changes.
           <a href="index.html#apidecoder">Take one apart</a> if you have not seen the structure
           before.</p>
       </div>
@@ -310,8 +312,7 @@
     <p class="kicker">The thing to remember</p>
     <p>The OCC holds the <strong>well</strong> and the <strong>unit</strong>. It does
       not hold your <strong>ownership</strong>. Deeds, leases, probates and the chain of title
-      live with the county clerk in the county where the minerals are — and no state
-      oil and gas agency in the country can tell you what you own.</p>
+      live with the county clerk in the county where the minerals are. No state oil and gas agency in the country can tell you what you own.</p>
   </div>
 
   <nav class="pager" aria-label="Other states">
@@ -328,19 +329,19 @@
       <span>United States &middot; oil &amp; gas</span>
     </div>
     <p class="disc">This page describes public government records and how to find them.
-      It is a teaching tool, not legal advice, and not a substitute for a title examination
-      or the advice of a licensed attorney in the state concerned. Agency names, forms,
-      websites and fees change — confirm anything you intend to rely on with the agency
-      itself. Created by George Tharp, JD.</p>
+      It is a teaching tool. It isn't legal advice, and it doesn't replace a title examination or a
+      licensed attorney in the state concerned. Agency names, forms,
+      websites and fees change, so confirm anything you intend to rely on with the agency itself. Created by George Tharp, JD.</p>
     
     <p class="disc support-foot">Free to use, always. If it helped you, you can
-      <a href="../index.html#t-support">support the site</a> — thank you.</p>
+      <a href="../index.html#t-support">support the site</a>. Thank you!</p>
     <p class="disc">This site counts visits with Google Analytics, which sets cookies, and Cloudflare Web Analytics, which does not.</p>
-    <p class="disc foot-ver">Where to look it up v1.3.0 &middot; updated December 14, 2026</p>
+    <p class="disc foot-ver">Where to look it up v2.0.0 &middot; updated December 23, 2026</p>
   </div>
 </footer>
 
 <script src="../js/regulators.js"></script>
+<script src="../js/motion.js"></script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "45b28b18bc3640c0902177ae7597416b"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
