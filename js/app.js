@@ -66,6 +66,31 @@
     window.addEventListener("hashchange", openFromHash);
   };
 
+  /* ---------- NEXT CONCEPT ----------
+     A card at the foot of each concept that opens the one after it,
+     so nobody has to scroll back up to the tab strip. */
+  const initNext = () => {
+    tabs.forEach((tab, i) => {
+      const next = tabs[i + 1];
+      const panel = $(tab.getAttribute("aria-controls"));
+      if (!next || !panel || i > 13) return;
+      const num = next.querySelector(".num").textContent;
+      const name = next.textContent.replace(num, "").trim();
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "nextup";
+      b.innerHTML = "<span><small></small><b></b></span><i aria-hidden=\"true\">\u2192</i>";
+      b.querySelector("small").textContent = "Up next, Concept " + num;
+      b.querySelector("b").textContent = name;
+      b.addEventListener("click", () => {
+        selectTab(next);
+        next.focus({ preventScroll: true });
+        next.scrollIntoView({ block: "nearest", inline: "center" });
+      });
+      panel.appendChild(b);
+    });
+  };
+
   /* ---------- CONCEPT 01 · STUDIO: view + estate toggles ---------- */
   const initStudio = () => {
     const studio = $("studio");
@@ -121,8 +146,8 @@
 
     /* tract inspection */
     const TRACTS = {
-      w80: { title: "West 80 — mineral tract", carl: { f: "1/3", pct: 33.3, net: "26.67" }, susan: { f: "2/3", pct: 66.7, net: "53.33" } },
-      e80: { title: "East 80 — mineral tract", carl: { f: "2/3", pct: 66.7, net: "53.33" }, susan: { f: "1/3", pct: 33.3, net: "26.67" } }
+      w80: { title: "West 80 · mineral tract", carl: { f: "1/3", pct: 33.3, net: "26.67" }, susan: { f: "2/3", pct: 66.7, net: "53.33" } },
+      e80: { title: "East 80 · mineral tract", carl: { f: "2/3", pct: 66.7, net: "53.33" }, susan: { f: "1/3", pct: 33.3, net: "26.67" } }
     };
     const spTitle = $("sp-title"), spHint = $("sp-hint"), spDetail = $("sp-detail");
     const obCval = $("ob-c-val"), obSval = $("ob-s-val");
@@ -133,7 +158,7 @@
       ["sx-w80", "sx-e80", "pl-w80", "pl-e80"].forEach((id) => {
         const r = $(id)?.querySelector("rect");
         if (r && r.dataset.prevStroke !== undefined) {
-          if (id.startsWith("pl-")) { r.setAttribute("stroke", "#243A35"); r.setAttribute("stroke-width", "1.5"); }
+          if (id.startsWith("pl-")) { r.setAttribute("stroke", "#24495E"); r.setAttribute("stroke-width", "1.5"); }
           else { r.removeAttribute("stroke"); r.removeAttribute("stroke-width"); }
         }
       });
@@ -155,7 +180,7 @@
         const r = $(id)?.querySelector("rect");
         if (r) {
           r.dataset.prevStroke = r.getAttribute("stroke") ?? "";
-          r.setAttribute("stroke", "#A23A2A");
+          r.setAttribute("stroke", "#BB3A54");
           r.setAttribute("stroke-width", "4");
         }
       });
@@ -190,11 +215,11 @@
               lease is double the 1/8 yardstick.
        per  = royalty acres delivered per mineral acre = rate ÷ (1/8). */
     const STOPS = [
-        {label:"1/8",dec:"0.12500",pct:12.5,yard:50.0,per:"1.0000",mine:"1",rest:"7",total:"160.00",state:"The yardstick itself",note:"One eighth <em>is</em> the yardstick. Exactly one of the acre's eight royalty acres comes to you, which is why a mineral acre leased at 1/8 equals 1.0000 royalty acres by definition. This is the only rate where the two numbers match, and it is the whole reason people assume they always do."},
-        {label:"1/6",dec:"0.16667",pct:16.6667,yard:66.6667,per:"1.3333",mine:"1.3333",rest:"6.6667",total:"213.33",state:"An older lease",note:"1/6 shows up in leases signed decades ago. A third more of the acre comes to you than the yardstick takes, so one mineral acre now yields 1.3333 royalty acres. You did not acquire anything. The lease simply hands you more of what the acre already held."},
+        {label:"1/8",dec:"0.12500",pct:12.5,yard:50.0,per:"1.0000",mine:"1",rest:"7",total:"160.00",state:"The yardstick itself",note:"One eighth <em>is</em> the yardstick. Exactly one of the acre's eight royalty acres comes to you, which is why a mineral acre leased at 1/8 equals 1.0000 royalty acres by definition. This is the only rate where the two numbers match, which is why people assume they always do."},
+        {label:"1/6",dec:"0.16667",pct:16.6667,yard:66.6667,per:"1.3333",mine:"1.3333",rest:"6.6667",total:"213.33",state:"An older lease",note:"1/6 shows up in leases signed decades ago. A third more of the acre comes to you than the yardstick takes, so one mineral acre now yields 1.3333 royalty acres. You did not acquire anything. The lease just hands you more of what the acre already held."},
         {label:"3/16",dec:"0.18750",pct:18.75,yard:75.0,per:"1.5000",mine:"1.5",rest:"6.5",total:"240.00",state:"A common ask",note:"3/16 is one and a half eighths, so one and a half of the acre's eight royalty acres come to you. Notice the top bar has not moved once across any of these stops. The acre still holds eight."},
-        {label:"1/5",dec:"0.20000",pct:20.0,yard:80.0,per:"1.6000",mine:"1.6",rest:"6.4",total:"256.00",state:"A common ask",note:"1/5 does not land on an eighth, and that is fine. Royalty acres are a ratio, not a count of blocks, so 1/5 divided by 1/8 gives 1.6 royalty acres for every mineral acre you own."},
-        {label:"1/4",dec:"0.25000",pct:25.0,yard:100.0,per:"2.0000",mine:"2",rest:"6",total:"320.00",state:"Top of the usual range",note:"1/4 takes two of the acre's eight, exactly double the yardstick, so your royalty acres are exactly twice your mineral acres. Same 640 acres, same undivided quarter, same deed. The only thing that changed is two characters in a lease."}
+        {label:"1/5",dec:"0.20000",pct:20.0,yard:80.0,per:"1.6000",mine:"1.6",rest:"6.4",total:"256.00",state:"A common ask",note:"1/5 does not land on an eighth, and that is fine. Royalty acres are a ratio, so 1/5 divided by 1/8 gives 1.6 royalty acres for every mineral acre you own."},
+        {label:"1/4",dec:"0.25000",pct:25.0,yard:100.0,per:"2.0000",mine:"2",rest:"6",total:"320.00",state:"Top of the usual range",note:"1/4 takes two of the acre's eight, exactly double the yardstick, so your royalty acres are exactly twice your mineral acres. Same 640 acres, same undivided quarter, same deed. All that changed is a couple of characters in the lease."}
     ];
 
     const fill = $("own-fill"),
@@ -268,16 +293,16 @@
     const w1 = $("tl-w1"), w2 = $("tl-w2"), e1 = $("tl-e1"), e2 = $("tl-e2");
     const wfill = $("tl-wfill"), efill = $("tl-efill"), count = $("tl-count");
 
-    const NEUTRAL = "#E3E7DF", WEST = "#DCEAE4", EAST = "#EDE4D2";
+    const NEUTRAL = "#E1EBEF", WEST = "#DDEEEA", EAST = "#F8EBCF";
     const STEPS = [
       { t: "The whole", whole: true, name: "Ada Reyes", sub: "160 ac \u00B7 one tract",
         cap: "One owner holds the entire 160-acre mineral estate. Because the same person owns every acre, it\u2019s a single tract." },
       { t: "A deed splits it", west: ["Ada Reyes", "keeps W 80"], east: ["A buyer", "buys E 80"],
         cap: "Ada sells the minerals under the east half to a buyer and keeps the west. The instant ownership differs across that line, one tract becomes two." },
       { t: "Heirs divide the shares", west: ["Two heirs", "\u00BD + \u00BD"], east: ["Buyer + partner", "\u00BD + \u00BD"],
-        cap: "Years pass. The west half is inherited by two children equally; the buyer sells half his east interest to a partner. Each tract now has co-owners holding fractions \u2014 but they\u2019re still two separate tracts." },
+        cap: "Years pass. The west half is inherited by two children equally; the buyer sells half his east interest to a partner. Each tract now has co-owners holding fractions, but they\u2019re still two separate tracts." },
       { t: "The patterns diverge", west: ["Susan \u2154", "Carl \u2153"], east: ["Carl \u2154", "Susan \u2153"],
-        cap: "Another generation inherits in unequal shares. Today both halves are owned by Carl and Susan \u2014 but in different proportions on each. That difference is exactly the two-tract split from Concept 01." }
+        cap: "Another generation inherits in unequal shares. Today both halves are owned by Carl and Susan, but in different proportions on each. That difference is exactly the two-tract split from Concept 01." }
     ];
 
     let i = 0;
@@ -291,6 +316,8 @@
       next.disabled = i === STEPS.length - 1;
       if (s.whole) {
         divide.setAttribute("opacity", "0");
+        /* one tract is one rectangle: no seam down the middle */
+        wfill.setAttribute("width", "240"); efill.setAttribute("opacity", "0");
         wholeG.setAttribute("opacity", "1");
         wlabel.setAttribute("opacity", "0"); elabel.setAttribute("opacity", "0");
         wfill.setAttribute("fill", NEUTRAL); efill.setAttribute("fill", NEUTRAL);
@@ -298,6 +325,7 @@
         count.textContent = "ONE TRACT";
       } else {
         divide.setAttribute("opacity", "1");
+        wfill.setAttribute("width", "120"); efill.setAttribute("opacity", "1");
         wholeG.setAttribute("opacity", "0");
         wlabel.setAttribute("opacity", "1"); elabel.setAttribute("opacity", "1");
         wfill.setAttribute("fill", WEST); efill.setAttribute("fill", EAST);
@@ -351,14 +379,14 @@
         smallDelta.textContent = "left out · drainage risk";
         smallDelta.className = "m-delta warn";
         state.textContent = "Stand-alone · no pooling";
-        readout.innerHTML = "Standing alone, the big owner\u2019s 80-acre tract <strong>is</strong> the whole unit, so they keep <strong>100%</strong> of the well. The small owner is shut out entirely \u2014 and exposed to drainage from the wells next door.";
+        readout.innerHTML = "Standing alone, the big owner\u2019s 80-acre tract <strong>is</strong> the whole unit, so they keep <strong>100%</strong> of the well. The small owner is shut out entirely, and exposed to drainage from the wells next door.";
       } else {
         bigDelta.textContent = `\u25BC ${r1(100 - big)} pts from 100% (diluted)`;
         bigDelta.className = "m-delta down";
-        smallDelta.textContent = "\u25B2 from 0% \u2014 now included";
+        smallDelta.textContent = "\u25B2 from 0%, now included";
         smallDelta.className = "m-delta up";
         state.textContent = "Pooled unit";
-        readout.innerHTML = `Pool ${U} acres into the unit and the well still sits on the big owner\u2019s land \u2014 but their share is cut to <strong>${r1(big)}%</strong>. The small owner, who could never drill alone, goes from nothing to <strong>${r2(small)}%</strong>.`;
+        readout.innerHTML = `Pool ${U} acres into the unit and the well still sits on the big owner\u2019s land, but their share is cut to <strong>${r1(big)}%</strong>. The small owner, who could never drill alone, goes from nothing to <strong>${r2(small)}%</strong>.`;
       }
     };
     slider.addEventListener("input", update);
@@ -379,15 +407,15 @@
     const MODES = {
       pooled: {
         label: "Pooled unit well",
-        text: "The three tracts pool into one <strong>400-acre unit</strong>. The Railroad Commission treats the whole unit as a single lease \u2014 the interior lines vanish for spacing purposes \u2014 and production is shared by <strong>acreage</strong>: Tract A takes 160/400 = 40%, B takes 40%, C takes 20%. This is Concept 07."
+        text: "The three tracts pool into one <strong>400-acre unit</strong>. The Railroad Commission treats the whole unit as a single lease, so the interior lines go away for spacing purposes, and production is shared by <strong>acreage</strong>: Tract A takes 160/400 = 40%, B takes 40%, C takes 20%. This is Concept 07."
       },
       psa: {
         label: "PSA well",
-        text: "No unit exists and the lease lines stay. But at least <strong>65% of the mineral and working interest owners in every tract</strong> signed a production sharing agreement, so production splits by <strong>whatever formula the agreement sets</strong> \u2014 often lateral footage, sometimes acreage, sometimes a blend. The contract, not a rule, does the dividing."
+        text: "No unit exists and the lease lines stay. But at least <strong>65% of the mineral and working interest owners in every tract</strong> signed a production sharing agreement, so production splits by <strong>whatever formula the agreement sets</strong>. That\u2019s often lateral footage, sometimes acreage, sometimes a blend."
       },
       alloc: {
         label: "Allocation well",
-        text: "No unit, no agreement. The operator allocates production on its own \u2014 most commonly by <strong>productive footage</strong>: Tract A takes 3,000/10,000 = 30%, B takes 50%, C takes 20%. Notice B\u2019s share <em>rose</em> from 40% to 50% and A\u2019s fell \u2014 same well, same oil, different formula."
+        text: "No unit, no agreement. The operator allocates production on its own, most commonly by <strong>productive footage</strong>: Tract A takes 3,000/10,000 = 30%, B takes 50%, C takes 20%. Notice B\u2019s share <em>rose</em> from 40% to 50% and A\u2019s fell. The well and the oil are the same, but the formula changed."
       }
     };
 
@@ -437,7 +465,7 @@
         costs: "$0.70",
         delta: "\u25BC 23% below the market number",
         text:
-          "Your royalty is figured on the raw value of the gas <strong>at the wellhead \u2014 $2.30</strong>. Everything spent moving it to market happens downstream of the flag, so you carry your share of all <strong>$0.70</strong>. This is the Texas default, and the phrase that produces it is \u201Cmarket value at the well.\u201D On 10,000 Mcf in a month, the gap costs you about <strong>$1,400</strong>."
+          "Your royalty is figured on the raw value of the gas <strong>at the wellhead, $2.30</strong>. Everything spent moving it to market happens downstream of the flag, so you carry your share of all <strong>$0.70</strong>. This is the Texas default, and the phrase that produces it is \u201Cmarket value at the well.\u201D On 10,000 Mcf in a month, the gap costs you about <strong>$1,400</strong>."
       },
       {
         short: "Post-gathering",
@@ -461,7 +489,7 @@
         costs: "$0.20",
         delta: "\u25BC 7% below the market number",
         text:
-          "Value is measured once the gas is clean and processed. Only the long-haul transportation and marketing charges are left to share \u2014 about <strong>$400</strong> a month on 10,000 Mcf."
+          "Value is measured once the gas is clean and processed. Only the long-haul transportation and marketing charges are left to share, about <strong>$400</strong> a month on 10,000 Mcf."
       },
       {
         short: "Point of sale",
@@ -473,7 +501,7 @@
         costs: "$0.00",
         delta: "\u25B2 the full market value, nothing deducted",
         text:
-          "The flag sits where the gas is actually sold. Your royalty is figured on the whole <strong>$3.00</strong> the operator receives, and no post-production cost touches it. Getting here takes deliberate wording \u2014 gross proceeds at the point of sale, plus an add-back for anything the purchaser nets out."
+          "The flag sits where the gas is actually sold. Your royalty is figured on the whole <strong>$3.00</strong> the operator receives, and no post-production cost touches it. Getting here takes deliberate wording: gross proceeds at the point of sale, plus an add-back for anything the purchaser nets out."
       }
     ];
 
@@ -544,7 +572,7 @@
 
       negNum.textContent = money(negPaid);
       if (freed) {
-        negDelta.textContent = `\u25B2 lease ended at year ${CAP} \u2014 minerals back`;
+        negDelta.textContent = `\u25B2 lease ended at year ${CAP}, minerals back`;
         negDelta.className = "m-delta up";
       } else {
         negDelta.textContent = `lease held \u00B7 ${CAP - y} year${CAP - y === 1 ? "" : "s"} left on the cap`;
@@ -554,10 +582,10 @@
       const gap = money(basePaid * 1);
       if (!freed) {
         readout.innerHTML =
-          `Both clauses are doing the same job so far \u2014 holding a completed well that has nowhere to sell. The only difference is the price. After ${y === 1 ? "one year" : y + " years"} the base form has paid you <strong>${gap}</strong>; the negotiated clause has paid <strong>${money(negPaid)}</strong> for exactly the same wait.`;
+          `Both clauses are doing the same job so far: holding a completed well that has nowhere to sell. The only difference is the price. After ${y === 1 ? "one year" : y + " years"} the base form has paid you <strong>${gap}</strong>; the negotiated clause has paid <strong>${money(negPaid)}</strong> for exactly the same wait.`;
       } else {
         readout.innerHTML =
-          `After ${y} years the two leases are no longer the same instrument. The base-form lease is <strong>still alive</strong> on its original royalty, and has paid you <strong>${gap}</strong> in total \u2014 about <strong>${money(ACRES * BASE_RATE)}</strong> a year to keep 160 acres off the market. The negotiated lease <strong>ended at year ${CAP}</strong>: it paid <strong>${money(negPaid)}</strong> while you waited, and then handed the minerals back. Re-leasing those 160 acres at $${BONUS.toLocaleString("en-US")} an acre would be a <strong>${money(ACRES * BONUS)}</strong> bonus, plus whatever royalty the market pays today instead of the one you agreed to years ago.`;
+          `After ${y} years, the two leases have gone separate ways. The base-form lease is <strong>still alive</strong> on its original royalty, and has paid you <strong>${gap}</strong> in total, about <strong>${money(ACRES * BASE_RATE)}</strong> a year to keep 160 acres off the market. The negotiated lease <strong>ended at year ${CAP}</strong>: it paid <strong>${money(negPaid)}</strong> while you waited, and then handed the minerals back. Re-leasing those 160 acres at $${BONUS.toLocaleString("en-US")} an acre would be a <strong>${money(ACRES * BONUS)}</strong> bonus, plus whatever royalty the market pays today instead of the one you agreed to years ago.`;
       }
     };
 
@@ -588,7 +616,7 @@
       },
       {
         t: "Test 1 \u00B7 an existing use is wrecked",
-        c: "A pumping unit standing in the arm's path stops the pivot cold. Bob can no longer water his circle, so the use isn't just made harder, it's substantially impaired. It also has to be a use Bob already has. A plan to put in irrigation next year wouldn't count."
+        c: "A pumping unit standing in the arm's path stops the pivot cold. Bob can no longer water his circle, so the use is substantially impaired. It also has to be a use Bob already has. A plan to put in irrigation next year wouldn't count."
       },
       {
         t: "Test 2 \u00B7 Bob can't reasonably work around it",
@@ -618,7 +646,7 @@
         const done = k < i;
         li.classList.toggle("yes", done);
         li.classList.toggle("cur", k === i - 1);
-        li.querySelector("[data-ac-v]").textContent = done ? "Yes" : "\u2014";
+        li.querySelector("[data-ac-v]").textContent = done ? "Yes" : "?";
       });
       if (i === STEPS.length - 1) {
         if (!verdict) {
@@ -648,7 +676,7 @@
         },
         needed: {
           t: "What he had to show",
-          c: "That he had no reasonable way to keep running cattle on the 40 acres he owned. He never explained why pens couldn't be built somewhere else on that tract, and he owned a portable squeeze chute. The land he leased didn't count either way: the court looked only at the tract he owned. Summary judgment for XTO was affirmed."
+          c: "That he had no reasonable way to keep running cattle on the 40 acres he owned. He never explained why pens couldn't be built somewhere else on that tract, and he owned a portable squeeze chute. The other land he held on short-term leases didn't count either way: the court looked only at the tract he owned. Summary judgment for XTO was affirmed."
         }
       },
       "ac-coyote": {
@@ -731,35 +759,35 @@
       {
         span: win(0, 24),
         t: "2015\u20132016 \u00B7 a healthy well",
-        c: "First production in January 2015 at about 4,200 barrels a month, declining steeply the way every unconventional well does. Nothing here needs watching \u2014 but this is the baseline you'll measure everything else against, and it's the moment to note who the operator is and exactly which lease the volumes are reported under.",
+        c: "First production in January 2015 at about 4,200 barrels a month, declining steeply the way every unconventional well does. Nothing here needs watching yet, but this is the baseline you'll measure everything else against, and it's the moment to note who the operator is and exactly which lease the volumes are reported under.",
         rn: "Production report (PR)",
-        rd: "Monthly volumes, filed by the operator, searchable by lease or by well. Also confirms which lease the Commission believes this well is producing from \u2014 worth checking against your own lease description."
+        rd: "Monthly volumes, filed by the operator, searchable by lease or by well. Also confirms which lease the Commission believes this well is producing from. It's worth checking against your own lease description."
       },
       {
         span: win(60, 84),
         t: "2020\u20132021 \u00B7 the line gets crossed",
-        c: "Volumes drift down through the dashed line \u2014 the point where the well stops covering its own operating costs. This is where the question of production in paying quantities begins, and it's a question about a reasonable period, not a bad month. A few marginal months prove nothing; two years of them, on a well nobody is spending money on, is a pattern.",
+        c: "Volumes drift down through the dashed line, the point where the well stops covering its own operating costs. This is where the question of production in paying quantities begins, and the test looks at a reasonable period. A few marginal months prove nothing, but two years of them on a well nobody is spending money on is a pattern.",
         rn: "Production report + your check stubs",
-        rd: "Put the volumes beside what you were actually paid. Falling checks with steady volumes is a price story. Falling volumes with no workover activity is a decline story \u2014 and only the second one threatens the lease."
+        rd: "Put the volumes beside what you were actually paid. Falling checks with steady volumes is a price story. Falling volumes with no workover activity is a decline story, and only a decline threatens the lease."
       },
       {
         span: win(84, 96),
         t: "2022 \u00B7 the zeros begin",
-        c: "The last sale is February 2022. From March on, every month reports zero. Now the lease's own wording takes over: if there's an express cessation-of-production clause, its window \u2014 60 or 90 days \u2014 started running in March, and the only thing that stops the clock is resumed production or the commencement of drilling or reworking operations. If there's no such clause, the temporary cessation doctrine applies instead, and the operator has to show a sudden cause and a diligent effort to fix it. Neither one runs for years.",
+        c: "The last sale is February 2022. From March on, every month reports zero. Now the lease's own wording takes over: if there's an express cessation-of-production clause, its window (60 or 90 days) started running in March, and the only thing that stops the clock is resumed production or the commencement of drilling or reworking operations. If there's no such clause, the temporary cessation doctrine applies instead, and the operator has to show a sudden cause and a diligent effort to fix it. Neither one runs for years.",
         rn: "W-10 / G-10 well status report",
-        rd: "The annual status test tells you what the operator itself called this well \u2014 producing, shut-in, or inactive. An \"inactive\" designation alongside no shut-in payment in your own bank records is the strongest single fact in the file."
+        rd: "The annual status test tells you what the operator itself called this well: producing, shut-in, or inactive. An \"inactive\" designation alongside no shut-in payment in your own bank records is the strongest single fact in the file."
       },
       {
         span: win(96, 108),
         t: "2023 \u00B7 the lease changes hands",
-        c: "A P-4 is filed and the operator of record becomes a much smaller company. This changes nothing about whether the lease is alive, but it changes everything about what happens next: it tells you who to address a release request to, and whether that entity is in any position to plug the well or to argue about it. Old leases very often end up several transfers away from the company that drilled them.",
+        c: "A P-4 is filed and the operator of record becomes a much smaller company. This doesn't affect whether the lease is alive, but it matters for what you do next. It tells you who to address a release request to, and whether that entity is in any position to plug the well or to argue about it. Old leases very often end up several transfers away from the company that drilled them.",
         rn: "P-4 certificate + P-5 organization report",
-        rd: "The P-4 names the current operator. The P-5 says whether that operator is active and carrying the required financial assurance \u2014 a delinquent P-5 means they aren't legally permitted to operate the well at all."
+        rd: "The P-4 names the current operator. The P-5 says whether that operator is active and carrying the required financial assurance. A delinquent P-5 means they aren't legally permitted to operate the well at all."
       },
       {
         span: win(108, 120),
         t: "2024 \u00B7 the well is plugged",
-        c: "A W-3 is filed and the wellbore is permanently plugged. If this was the only well on the lease and no new drilling permit was ever filed, the file is now complete \u2014 but note the date carefully. The plugging didn't end the lease. The lease ended, if it ended, back when production in paying quantities permanently stopped and no savings clause caught it. The W-3 is the proof that nobody was ever coming back for it.",
+        c: "A W-3 is filed and the wellbore is permanently plugged. If this was the only well on the lease and no new drilling permit was ever filed, the file is now complete, but check the date carefully. The plugging didn't end the lease. The lease ended, if it ended, back when production in paying quantities permanently stopped and no savings clause caught it. The W-3 is the proof that nobody was ever coming back for it.",
         rn: "W-3 plugging record + W-1 permit search",
         rd: "The W-3 confirms the well is gone. Searching for any W-1 drilling permit on the lease across the whole gap confirms the other half: that no operations were ever commenced to restart the clock."
       }
@@ -797,13 +825,13 @@
         label: "Same well \u00B7 same month",
         reveal: false,
         text:
-          "Read them as an owner would. Owner A\u2019s stub itemizes three charges and lands on <strong>$112.30</strong>. Owner B\u2019s stub shows a lower price, an empty deduction column, and lands on <strong>the same $112.30</strong>. Owner B looks like the one with the better lease \u2014 nothing was taken out. Now switch the toggle."
+          "Read them as an owner would. Owner A\u2019s stub itemizes three charges and lands on <strong>$112.30</strong>. Owner B\u2019s stub shows a lower price, an empty deduction column, and lands on <strong>the same $112.30</strong>. Owner B looks like the one with the better lease, since nothing was taken out. Now switch the toggle."
       },
       upstream: {
         label: "The same $34.18, twice",
         reveal: true,
         text:
-          "Both owners gave up <strong>$34.18</strong> this month. Owner A can see it, add it up, and question it line by line. For Owner B the midstream company kept <strong>$0.70 of every $3.00</strong> before the operator was paid anything, so the operator recorded a $2.30 price and \u2014 truthfully \u2014 reported no deductions. The cost is real, the stub is accurate, and there is nothing on it to object to. <strong>A blank deduction column is not evidence that nothing was deducted.</strong>"
+          "Both owners gave up <strong>$34.18</strong> this month. Owner A can see it, add it up, and question it line by line. For Owner B the midstream company kept <strong>$0.70 of every $3.00</strong> before the operator was paid anything, so the operator recorded a $2.30 price and truthfully reported no deductions. The stub is accurate, but it still cost Owner B the same amount. <strong>A blank deduction column doesn't prove nothing was deducted.</strong>"
       }
     };
 
@@ -825,6 +853,7 @@
 
   /* ---------- boot ---------- */
   initTabs();
+  initNext();
   initStudio();
   initOwnership();
   initAccommodation();

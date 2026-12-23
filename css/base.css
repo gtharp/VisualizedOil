@@ -2,250 +2,292 @@
    Oil, Visualized  ·  css/base.css
    Design tokens + shared chrome used by EVERY page:
    header, footer, wrap, hero, prose sections, callouts,
-   glossary/term cards, ledger tables, utilities.
+   glossary/term cards, ledger tables, scroll motion, utilities.
    Page-specific components live in their own stylesheet.
    ============================================================ */
 
-/* ============ TOKENS ============ */
+/* ============ TOKENS ============
+   The palette is a clear morning over a field: pale sky page, white
+   cards, honey topsoil, deep-water blue for what's underneath. */
 :root{
-  --paper:#F4F2EC;
-  --paper-2:#ECE9DF;
-  --ink:#1B1A17;
-  --muted:#6B675E;
-  --hair:#D8D3C7;
-  --hair-2:#C7C1B2;
+  --paper:#F5F9F8;         /* the page              */
+  --paper-2:#EAF1EF;       /* tinted wells, headers */
+  --card:#FFFFFF;          /* anything that sits on the page */
+  --ink:#1F2C33;
+  --muted:#5A6A71;
+  --hair:#DBE5E3;
+  --hair-2:#C3D1CF;
 
-  /* geological strata — the identity */
-  --surface:#C8A45E;       /* ochre / topsoil */
-  --surface-lite:#E7D3A8;
-  --mineral:#243A35;       /* deep petroleum slate */
-  --mineral-lite:#DBE3DE;
+  /* links, kickers, focus, the active control */
+  --accent:#2A6A94;
+  --accent-soft:#E1EEF6;
+  --on-solid:#FFFFFF;      /* text on --accent       */
+
+  /* geological strata: the identity */
+  --surface:#E2B65A;       /* honey / topsoil */
+  --surface-lite:#F7E5BC;
+  --mineral:#24495E;       /* deep water blue */
+  --mineral-lite:#DCE9F0;
 
   /* owners */
-  --carl:#B06A3B;          /* copper */
-  --susan:#2F7E86;         /* teal */
+  --carl:#B8622B;          /* apricot */
+  --susan:#127978;         /* teal    */
 
-  --survey:#A23A2A;        /* survey-corner red, used sparingly */
+  --survey:#BB3A54;        /* survey-marker red: markers and warnings only */
 
-  /* semantic status pairs — shared by the clause dictionary and
+  /* semantic status pairs, shared by the clause dictionary and
      the regulator cards. ink colour + its tinted background. */
-  --know:#4A5A55;      --know-bg:#E4E9E7;      /* neutral / vocabulary */
-  --forc:#1D7A52;      --forc-bg:#E4EFE9;      /* good for the owner  */
-  --confirm:#8A6A2E;   --confirm-bg:#F3EBDA;   /* read it carefully   */
-  --flag:#A23A2A;      --flag-bg:#F5E6E3;      /* watch out           */
+  --know:#47606E;      --know-bg:#E3ECF1;      /* neutral / vocabulary */
+  --forc:#23734B;      --forc-bg:#E0F1E7;      /* good for the owner  */
+  --confirm:#7D5A10;   --confirm-bg:#FAEFD3;   /* read it carefully   */
+  --flag:#B23A50;      --flag-bg:#FBE7EA;      /* watch out           */
 
   /* body-copy inks, a step softer than --ink */
-  --ink-2:#322f29;     /* ledes, readouts, captions   */
-  --ink-3:#3a372f;     /* card and term descriptions  */
-  --ink-def:#2a2823;   /* dictionary definitions      */
-  --ink-row:#4a473e;   /* dictionary detail rows      */
+  --ink-2:#33434B;     /* ledes, readouts, captions   */
+  --ink-3:#3D4E56;     /* card and term descriptions  */
+  --ink-def:#2A3840;   /* dictionary definitions      */
+  --ink-row:#4A5A61;   /* dictionary detail rows      */
 
-  /* light text on the solid mineral / teal fills — stays light in
+  /* light text on the solid mineral / teal fills: stays light in
      both schemes, where --paper flips to dark */
-  --on-accent:#F4F2EC;
+  --on-accent:#F8FBFA;
 
   /* concept-page odds and ends */
-  --big:#C0613A;                 /* Concept 07's big-tract colour  */
-  --sheet:#FBFAF6;               /* check-stub paper               */
-  --sheet-2:#F0EDE3;             /* check-stub net row             */
-  --sev-bg:#EAF0F5;              /* severance tax card header      */
-  --adv-bg:#F5EFE2;              /* ad valorem tax card header     */
-  --mineral-deep:#16241f;        /* support button hover           */
-  --grid:rgba(0,0,0,.025);       /* graph-paper lines behind stages */
-  --grid-soft:rgba(0,0,0,.02);
-  --tick:rgba(27,26,23,.28);
+  --big:#B8622B;                 /* Concept 07's big-tract colour  */
+  --sheet:#FFFFFF;               /* check-stub paper               */
+  --sheet-2:#EFF5F3;             /* check-stub net row             */
+  --sev-bg:#E2F0F1;              /* severance tax card header      */
+  --adv-bg:#FAF0D8;              /* ad valorem tax card header     */
+  --mineral-deep:#18384A;        /* support button hover           */
+  --tick:rgba(31,44,51,.26);
 
   color-scheme:light dark;
 
-  --radius:10px;
-  --radius-lg:16px;
+  --radius:14px;
+  --radius-lg:22px;
+  --shadow:0 1px 2px rgba(31,60,75,.05),0 8px 28px -12px rgba(31,60,75,.16);
+  --shadow-up:0 2px 4px rgba(31,60,75,.06),0 18px 40px -16px rgba(31,60,75,.26);
 
   /* height of the sticky site header. glossary.css offsets its own
      sticky toolbar by this, so the two stay locked together. */
-  --headh:62px;
+  --headh:66px;
 
-  --display:"Bricolage Grotesque", system-ui, sans-serif;
-  --body:"Spectral", Georgia, serif;
-  --mono:"JetBrains Mono", ui-monospace, monospace;
+  --display:"Nunito", "Avenir Next", system-ui, sans-serif;
+  --body:"Nunito Sans", "Avenir Next", system-ui, sans-serif;
+  --label:var(--body);           /* small labels, captions, buttons */
+  --mono:"JetBrains Mono", ui-monospace, monospace;  /* figures only */
 
   --maxw:1180px;
+
+  /* the scroll scene at the top of Concept 01 */
+  --sky-1:#CFE6F3; --sky-2:#F3F7EE; --sun:#FBD982; --cloud:#FFFFFF;
+  --hill-1:#C3DCCB; --hill-2:#A4CBB0; --grass:#86B892; --soil:#E2B65A; --soil-2:#D3A348;
+  --rock-1:#3E6B84; --rock-2:#33607A; --rock-3:#2A5269; --rock-4:#24495E; --pay:#163647;
+  --house:#FFFFFF; --rig:#24495E; --roof:#BB3A54; --trunk:#8A6A45; --star:transparent;
 }
 
 /* ============ DARK MODE ============
    No toggle: the site follows the device. When the phone, tablet or
    computer is set to dark (or switches at sunset on "Automatic"),
    the browser reports prefers-color-scheme: dark and these values
-   replace the ones above. Same strata identity, lit for night —
-   warm near-black paper, cream ink, accents lifted so they read on
-   a dark ground. Inline SVG colours are remapped at the end of this
-   file. */
+   replace the ones above. Same land, after sundown. Inline SVG
+   colours are remapped at the end of this file. */
 @media (prefers-color-scheme: dark){
   :root{
-    --paper:#181713;
-    --paper-2:#211F1A;
-    --ink:#ECE8DE;
-    --muted:#A29D91;
-    --hair:#36332C;
-    --hair-2:#4A463D;
+    --paper:#131C22;
+    --paper-2:#1F2A32;
+    --card:#19242B;
+    --ink:#E7EEF0;
+    --muted:#9FB0B7;
+    --hair:#2B3942;
+    --hair-2:#3E4F59;
 
-    --surface:#C8A45E;
-    --surface-lite:#4A3F27;
-    --mineral:#3F6A5F;
-    --mineral-lite:#22302C;
+    --accent:#86BEE3;
+    --accent-soft:#1E3442;
+    --on-solid:#12202A;
 
-    --carl:#C77C49;
-    --susan:#3D97A0;
+    --surface:#D9AC52;
+    --surface-lite:#4A3E22;
+    --mineral:#3B6A84;
+    --mineral-lite:#213642;
 
-    --survey:#D9654F;
+    --carl:#CF7B45;
+    --susan:#2F9795;
 
-    --know:#AEBDB7;      --know-bg:#232B28;
-    --forc:#62C08F;      --forc-bg:#18291F;
-    --confirm:#D6B26B;   --confirm-bg:#2F2717;
-    --flag:#E8806B;      --flag-bg:#35201B;
+    --survey:#F08A98;
 
-    --ink-2:#D9D4C8;
-    --ink-3:#CCC6B8;
-    --ink-def:#E0DBD0;
-    --ink-row:#B8B2A5;
+    --know:#AFC3CE;      --know-bg:#22313A;
+    --forc:#74CB9B;      --forc-bg:#183026;
+    --confirm:#E2BE74;   --confirm-bg:#322A17;
+    --flag:#F2929F;      --flag-bg:#3A2029;
 
-    --big:#D3754C;
-    --sheet:#1E1C18;
-    --sheet-2:#2A2722;
-    --sev-bg:#1D2A30;
-    --adv-bg:#2E2618;
-    --mineral-deep:#4F7D71;
-    --grid:rgba(255,255,255,.035);
-    --grid-soft:rgba(255,255,255,.03);
-    --tick:rgba(236,232,222,.35);
+    --ink-2:#D3DDE1;
+    --ink-3:#C3CFD4;
+    --ink-def:#DCE5E8;
+    --ink-row:#B1BFC5;
+
+    --big:#CF7B45;
+    --sheet:#1C272F;
+    --sheet-2:#26343D;
+    --sev-bg:#1B3236;
+    --adv-bg:#322A17;
+    --mineral-deep:#4A7F9C;
+    --tick:rgba(231,238,240,.34);
+    --shadow:0 1px 2px rgba(0,0,0,.25),0 10px 30px -14px rgba(0,0,0,.6);
+    --shadow-up:0 2px 4px rgba(0,0,0,.3),0 20px 44px -16px rgba(0,0,0,.75);
+
+    --sky-1:#16263A; --sky-2:#3A4A63; --sun:#F3E9C8; --cloud:#4C5F78;
+    --hill-1:#2C4650; --hill-2:#294A48; --grass:#35604F; --soil:#A98238; --soil-2:#8F6C2C;
+    --rock-1:#2F566C; --rock-2:#284B5F; --rock-3:#214152; --rock-4:#1B3746; --pay:#0F2430;
+    --house:#D9E2E6; --rig:#A9C4D2; --roof:#A94A5C; --trunk:#5C4A36; --star:#F3E9C8;
   }
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--headh) + 1rem)}
 body{
   background:var(--paper);
   color:var(--ink);
   font-family:var(--body);
-  font-size:clamp(1rem,0.96rem + 0.2vw,1.125rem);
-  line-height:1.65;
+  font-size:clamp(1rem,0.97rem + 0.18vw,1.1rem);
+  line-height:1.7;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 a{color:inherit}
-:focus-visible{outline:2.5px solid var(--survey);outline-offset:3px;border-radius:3px}
+b,strong{font-weight:700}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
 
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1rem,4vw,3rem)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.1rem,4vw,3rem)}
 
-.eyebrow{
-  font-family:var(--mono);font-size:.72rem;font-weight:500;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
-}
+.eyebrow{font-family:var(--label);font-size:.92rem;font-weight:700;color:var(--muted)}
 .mono{font-family:var(--mono)}
 
 /* ============ HEADER ============ */
 header.site{
   position:sticky;top:0;z-index:60;
-  background:color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter:blur(8px);
+  background:color-mix(in srgb, var(--paper) 86%, transparent);
+  backdrop-filter:blur(12px);
   border-bottom:1px solid var(--hair);
 }
 .bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:var(--headh)}
 /* the brand never shrinks and never wraps. it used to do both on a phone,
-   which pushed lines out past the 62px bar and left them painted over the
-   page below — the nav is the thing that scrolls, not the wordmark. */
-.brand{flex:0 0 auto;display:flex;align-items:baseline;gap:.55rem;text-decoration:none}
-.brand .mark{font-family:var(--display);font-weight:800;font-size:1.18rem;letter-spacing:-.01em;white-space:nowrap}
-@media(max-width:520px){.brand .mark{font-size:1.06rem}}
+   which pushed lines out past the bar and left them painted over the
+   page below. the nav is the thing that scrolls, not the wordmark. */
+.brand{flex:0 0 auto;display:flex;align-items:baseline;gap:.6rem;text-decoration:none}
+.brand .mark{font-family:var(--display);font-weight:900;font-size:1.24rem;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:520px){.brand .mark{font-size:1.08rem}}
 /* The period in the wordmark. It shares a class name with the 9px round
    ledger legend swatch below, so every box property that rule sets has to
-   be put back here — otherwise the period becomes an inline-block, which
+   be put back here. Otherwise the period becomes an inline-block, which
    is a line-break opportunity, and it wraps onto a line of its own. */
 .brand .mark .dot{
-  color:var(--survey);
+  color:var(--surface);
   display:inline;width:auto;height:auto;
   margin:0;border-radius:0;vertical-align:baseline;
 }
-.brand .sub{font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.brand .sub{font-family:var(--label);font-size:.86rem;color:var(--muted)}
 .brand .sub.hide-sm{display:none}
-.headnav{display:flex;align-items:center;gap:.5rem;flex:1 1 auto;justify-content:flex-end;
+.headnav{display:flex;align-items:center;gap:.25rem;flex:1 1 auto;justify-content:flex-end;
   min-width:0;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;
   touch-action:pan-x;overscroll-behavior-x:contain;padding:.25rem 0}
+/* on a phone the links overflow: start them at the left so the first is reachable */
+@media(max-width:640px){.headnav{justify-content:flex-start}}
 .headnav::-webkit-scrollbar{display:none}
 .headnav .eyebrow.hide-sm{display:none}
 @media(min-width:900px){.brand .sub.hide-sm,.headnav .eyebrow.hide-sm{display:inline}}
-.navlink{flex:0 0 auto;font-family:var(--mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  text-decoration:none;border:1px solid var(--hair-2);border-radius:20px;padding:.42rem .85rem;
-  transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
-.navlink:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.navlink[aria-current="page"]{background:var(--mineral);color:var(--on-accent);border-color:var(--mineral)}
+.navlink{flex:0 0 auto;font-family:var(--label);font-size:.92rem;font-weight:600;color:var(--muted);
+  text-decoration:none;border-radius:99px;padding:.42rem .95rem;
+  transition:background .2s,color .2s;white-space:nowrap}
+.navlink:hover{background:var(--paper-2);color:var(--ink)}
+.navlink[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+
+/* how deep you are in the page. js/motion.js scales it. */
+.depth{position:absolute;left:0;right:0;bottom:-2px;height:3px;pointer-events:none;overflow:hidden}
+.depth i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(0);border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--surface),var(--susan) 55%,var(--accent))}
 
 /* ============ HERO ============ */
-.hero{padding:clamp(2.2rem,6vw,4.5rem) 0 clamp(1.5rem,3vw,2.5rem)}
-.hero .eyebrow{margin-bottom:1.1rem}
+.hero{padding:clamp(2.2rem,6vw,4.2rem) 0 clamp(1.4rem,3vw,2.2rem)}
+.hero .eyebrow{margin-bottom:.9rem}
 .hero h1{
-  font-family:var(--display);font-weight:800;
-  font-size:clamp(2.2rem,1.4rem + 4.4vw,4.3rem);
-  line-height:1.02;letter-spacing:-.025em;max-width:18ch;
+  font-family:var(--display);font-weight:900;
+  font-size:clamp(2.2rem,1.5rem + 3.6vw,4rem);
+  line-height:1.08;letter-spacing:-.03em;max-width:19ch;text-wrap:balance;
 }
-.hero h1 em{font-style:normal;color:var(--survey)}
-.hero p.lede{font-size:clamp(1.06rem,1rem + .4vw,1.3rem);max-width:54ch;margin-top:1.3rem;color:var(--ink-2)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lede{font-size:clamp(1.08rem,1rem + .4vw,1.28rem);line-height:1.65;max-width:58ch;margin-top:1.2rem;color:var(--ink-2);text-wrap:pretty}
 
 /* Reference pages (clause dictionary, regulator pages) run a smaller
-   hero than the concept curriculum — more page below the fold. */
-.hero.compact{padding:clamp(2rem,5vw,3.6rem) 0 clamp(1rem,2.5vw,1.6rem)}
-.hero.compact h1{font-size:clamp(2rem,1.3rem + 3.6vw,3.6rem);line-height:1.04;max-width:20ch}
-.hero.compact p.lede{font-size:clamp(1.02rem,1rem + .3vw,1.2rem);max-width:62ch;margin-top:1.2rem}
+   hero than the concept curriculum, so more page sits above the fold. */
+.hero.compact{padding:clamp(1.8rem,5vw,3.4rem) 0 clamp(1rem,2.5vw,1.6rem)}
+.hero.compact h1{font-size:clamp(2rem,1.4rem + 2.9vw,3.3rem);max-width:22ch}
+.hero.compact p.lede{font-size:clamp(1.04rem,1rem + .3vw,1.18rem);max-width:64ch;margin-top:1.1rem}
 
 /* ============ LEDGER ============ */
-.ledger-wrap{margin-top:3rem}
-.ledger-wrap h2,.section h2{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,1.2rem+1vw,1.9rem);letter-spacing:-.02em}
-.table-scroll{overflow-x:auto;margin-top:1.1rem;border:1px solid var(--hair);border-radius:var(--radius)}
-table.ledger{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:.82rem;min-width:520px}
-table.ledger th,table.ledger td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--hair)}
-table.ledger thead th{background:var(--paper-2);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ledger-wrap{margin-top:3.4rem}
+.ledger-wrap h2,.section h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,1.25rem + 1.1vw,2.05rem);line-height:1.2;letter-spacing:-.02em;text-wrap:balance}
+.section h2+p{margin-top:.8rem}
+.table-scroll{overflow-x:auto;margin-top:1.2rem;border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow)}
+table.ledger{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums;min-width:520px}
+table.ledger th,table.ledger td{text-align:left;padding:.8rem 1.1rem;border-bottom:1px solid var(--hair)}
+table.ledger tbody tr:last-child td{border-bottom:0}
+table.ledger thead th{background:var(--paper-2);font-size:.84rem;font-weight:700;color:var(--muted)}
 table.ledger td.r,table.ledger th.r{text-align:right}
 table.ledger tr.tot td{border-top:2px solid var(--hair-2);font-weight:700;border-bottom:0;background:color-mix(in srgb,var(--paper-2) 60%, transparent)}
 /* ledger legend swatch. NOTE: bare class name, so it also matches the
-   period in the header wordmark — see the reset in .brand .mark .dot. */
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.5rem;vertical-align:0}
+   period in the header wordmark. See the reset in .brand .mark .dot. */
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:.5rem;vertical-align:0}
 .d-carl{background:var(--carl)}.d-susan{background:var(--susan)}
 
 /* ============ PROSE SECTIONS ============ */
-.section{padding:clamp(2.4rem,5vw,3.6rem) 0;border-top:1px solid var(--hair);margin-top:3rem}
-.section:first-of-type{border-top:0}
-.grid2{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,2.6rem);margin-top:1.4rem}
+.section{padding:clamp(1.6rem,3.5vw,2.4rem) 0;margin-top:clamp(1.6rem,4vw,2.8rem)}
+.hero+.section{margin-top:0}
+.section>p{max-width:72ch}
+.grid2{display:grid;grid-template-columns:1fr;gap:clamp(1.4rem,3vw,2.8rem);margin-top:1.4rem}
 @media(min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
-.kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--survey);margin-bottom:.5rem}
-.section h3{font-family:var(--display);font-weight:600;font-size:1.25rem;margin-bottom:.5rem;letter-spacing:-.01em}
-.section p+p{margin-top:.8rem}
+.kicker{font-family:var(--label);font-size:.92rem;font-weight:700;color:var(--accent);margin-bottom:.35rem}
+.section h3{font-family:var(--display);font-weight:800;font-size:1.28rem;line-height:1.3;margin-bottom:.5rem;letter-spacing:-.012em}
+.section p+p{margin-top:.9rem}
 
 .callout{
-  margin-top:1.6rem;border:1px solid var(--hair-2);border-left:4px solid var(--survey);
-  border-radius:0 var(--radius) var(--radius) 0;background:var(--paper-2);padding:1.2rem 1.4rem;
+  margin-top:1.8rem;border-radius:var(--radius-lg);
+  background:var(--accent-soft);padding:clamp(1.2rem,3vw,1.7rem) clamp(1.2rem,3vw,1.9rem);
 }
-.callout .kicker{color:var(--survey)}
-.callout strong{font-weight:500}
 
 /* ============ FOOTER ============ */
-footer.site{border-top:1px solid var(--hair);margin-top:4rem;padding:2.2rem 0 3rem;color:var(--muted)}
-footer.site .row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em}
-footer.site .disc{max-width:66ch;font-family:var(--body);font-size:.86rem;margin-top:1rem;font-style:italic}
+footer.site{margin-top:4.5rem;padding:2.6rem 0 3.2rem;color:var(--muted);background:var(--paper-2)}
+footer.site .row{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-family:var(--label);font-weight:600;font-size:.9rem}
+footer.site .disc{max-width:74ch;font-size:.88rem;line-height:1.6;margin-top:1rem}
 
 /* ============ TERM / GLOSSARY CARDS ============ */
-.glossary{display:grid;grid-template-columns:1fr;gap:12px;margin-top:1.6rem}
+.glossary{display:grid;grid-template-columns:1fr;gap:14px;margin-top:1.7rem}
 @media(min-width:620px){.glossary{grid-template-columns:1fr 1fr}}
-.term{border:1px solid var(--hair);border-left:4px solid var(--surface);border-radius:0 var(--radius) var(--radius) 0;background:var(--paper-2);padding:.9rem 1.1rem}
-.term .t{display:block;font-family:var(--display);font-weight:700;font-size:1rem;margin-bottom:.2rem}
-.term .d{display:block;font-size:.92rem;color:var(--ink-3);line-height:1.5}
+.term{border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);padding:1.05rem 1.25rem}
+.term .t{display:block;font-family:var(--display);font-weight:800;font-size:1.06rem;margin-bottom:.15rem}
+.term .d{display:block;font-size:.95rem;color:var(--ink-3);line-height:1.55}
 
 /* ============ FOOTER LINKS & VERSION STAMP ============ */
-.support-foot{font-style:normal!important;margin-top:.9rem}
-.support-foot a{color:var(--survey);text-decoration:underline}
-
-.foot-ver{font-style:normal!important;margin-top:.5rem;font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;opacity:.75}
+.support-foot{margin-top:.9rem}
+.support-foot a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.foot-ver{margin-top:.5rem;font-family:var(--label);font-size:.82rem!important}
 
 /* ============ UTILITY ============ */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+
+/* ============ SCROLL MOTION ============
+   js/motion.js adds html.motion only when the browser supports it and
+   the reader hasn't asked for reduced motion. Every hidden state below
+   hangs off a class that script adds, so with no script, or with it
+   turned off, the page is simply all there. */
+.motion .rv{opacity:0;transform:translateY(26px)}
+.motion .rv-l{transform:translateX(-28px)}
+.motion .rv-in{opacity:1;transform:none;
+  transition:opacity .6s ease var(--d,0ms),transform .75s cubic-bezier(.2,.75,.25,1) var(--d,0ms)}
+/* bars pour in from the left; the clip never touches the width a script set */
+.motion .gr{clip-path:inset(0 100% 0 0)}
+.motion .gr-in{clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.3,.7,.2,1) var(--d,0ms)}
+@media print{.motion .rv,.motion .gr{opacity:1!important;transform:none!important;clip-path:none!important}}
 
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -257,56 +299,56 @@ footer.site .disc{max-width:66ch;font-family:var(--body);font-size:.86rem;margin
    some of them at run time too). A CSS property beats a presentation
    attribute, so in dark mode these selectors swap the light palette
    for the dark one — no change to the markup or the scripts. Solid
-   accent fills (copper, teal, red, ochre, slate) stay as they are:
+   accent fills (apricot, teal, red, honey, deep blue) stay as they are:
    they already read on a dark ground, and their white labels with
    them. What moves: the paper and its tints, ink and grey text,
    hairlines, and the dark-coloured labels that sat on pale tints. */
 @media (prefers-color-scheme: dark){
   /* paper and paper tints */
-  svg [fill="#F4F2EC" i]{fill:var(--paper)}
-  svg [fill="#FBFAF6" i]{fill:var(--sheet)}
-  svg [fill="#ECE9DF" i]{fill:var(--paper-2)}
-  svg [fill="#E7D3A8" i]{fill:var(--surface-lite)}
-  svg :not(text)[fill="#DBE3DE" i], svg [fill="#E3E7DF" i]{fill:var(--mineral-lite)}
-  svg [fill="#DCEAE4" i], svg [fill="#E1EDE9" i]{fill:#1C2F2B}
-  svg [fill="#EDE4D2" i], svg [fill="#F0E4CE" i]{fill:#2E271B}
-  svg [fill="#F5E6E3" i]{fill:var(--flag-bg)}
+  svg [fill="#F8FBFA" i]{fill:var(--paper)}
+  svg [fill="#FDFEFE" i]{fill:var(--sheet)}
+  svg [fill="#EAF1EF" i]{fill:var(--paper-2)}
+  svg [fill="#F7E5BC" i]{fill:var(--surface-lite)}
+  svg :not(text)[fill="#DCE9F0" i], svg [fill="#E1EBEF" i]{fill:var(--mineral-lite)}
+  svg [fill="#DDEEEA" i], svg [fill="#E2F0ED" i]{fill:#1B3432}
+  svg [fill="#F8EBCF" i], svg [fill="#F9E9C6" i]{fill:#322A17}
+  svg [fill="#FBE7EA" i]{fill:var(--flag-bg)}
 
   /* ink, greys, hairlines */
-  svg [fill="#1B1A17" i]{fill:var(--ink)}
-  svg [stroke="#1B1A17" i], svg [stroke="#000" i]{stroke:var(--ink)}
-  svg [fill="#3A372F" i]{fill:var(--ink-3)}
-  svg [fill="#5A5648" i]{fill:var(--ink-row)}
-  svg [fill="#6B675E" i]{fill:var(--muted)}
-  svg [stroke="#6B675E" i]{stroke:var(--muted)}
-  svg [fill="#C7C1B2" i]{fill:var(--hair-2)}
-  svg [stroke="#C7C1B2" i]{stroke:var(--hair-2)}
-  svg [stroke="#D8D3C7" i], svg [stroke="#E4E1D8" i]{stroke:var(--hair)}
+  svg [fill="#1F2C33" i]{fill:var(--ink)}
+  svg [stroke="#1F2C33" i], svg [stroke="#000" i]{stroke:var(--ink)}
+  svg [fill="#33434B" i]{fill:var(--ink-3)}
+  svg [fill="#4A5A61" i]{fill:var(--ink-row)}
+  svg [fill="#5A6A71" i]{fill:var(--muted)}
+  svg [stroke="#5A6A71" i]{stroke:var(--muted)}
+  svg [fill="#C3D1CF" i]{fill:var(--hair-2)}
+  svg [stroke="#C3D1CF" i]{stroke:var(--hair-2)}
+  svg [stroke="#DBE5E3" i], svg [stroke="#E6EDEC" i]{stroke:var(--hair)}
 
   /* slate: lift the blocks a touch off the dark paper; slate lines
      and slate text (drawn for a light ground) go light */
-  svg :is(rect,path,circle,g:not([font-family]))[fill="#243A35" i]{fill:#2E4A43}
-  svg [stroke="#243A35" i]{stroke:#7FA49A}
-  svg :is(text,g[font-family])[fill="#243A35" i], svg text[fill="#0F2E28" i]{fill:#A9C7BE}
+  svg :is(rect,path,circle,g:not([font-family]))[fill="#24495E" i]{fill:#2C5168}
+  svg [stroke="#24495E" i]{stroke:#86B4CC}
+  svg :is(text,g[font-family])[fill="#24495E" i], svg text[fill="#153244" i]{fill:#B4D3E3}
 
   /* accent-coloured labels and lines: use the lifted dark tokens */
-  svg :is(text,g[font-family])[fill="#A23A2A" i]{fill:var(--survey)}
-  svg [stroke="#A23A2A" i]{stroke:var(--survey)}
-  svg :is(text,g[font-family])[fill="#2F7E86" i]{fill:var(--susan)}
-  svg [stroke="#2F7E86" i]{stroke:var(--susan)}
-  svg :is(text,g[font-family])[fill="#1D7A52" i]{fill:var(--forc)}
-  svg text[fill="#8A6A2E" i], svg [stroke="#8A6A2E" i]{fill:var(--confirm);stroke:var(--confirm)}
-  svg text[fill="#8A6A2E" i]{stroke:none}
+  svg :is(text,g[font-family])[fill="#BB3A54" i]{fill:var(--survey)}
+  svg [stroke="#BB3A54" i]{stroke:var(--survey)}
+  svg :is(text,g[font-family])[fill="#127978" i]{fill:var(--susan)}
+  svg [stroke="#127978" i]{stroke:var(--susan)}
+  svg :is(text,g[font-family])[fill="#23734B" i]{fill:var(--forc)}
+  svg text[fill="#7D5A10" i], svg [stroke="#7D5A10" i]{fill:var(--confirm);stroke:var(--confirm)}
+  svg text[fill="#7D5A10" i]{stroke:none}
 
   /* brown labels stay dark on solid ochre, go light on the pale-ochre
      tints that just turned dark */
-  svg [fill="#E7D3A8" i] ~ text[fill="#3A2C10" i],
-  svg [fill="#E7D3A8" i] ~ text[fill="#5A4516" i],
-  svg [fill="#EDE4D2" i] ~ text[fill="#3A2C10" i],
-  svg [fill="#F0E4CE" i] ~ text[fill="#3A2C10" i],
-  svg [fill="var(--surface-lite)"] ~ text[fill="#3A2C10" i]{fill:var(--confirm)}
+  svg [fill="#F7E5BC" i] ~ text[fill="#3A2E12" i],
+  svg [fill="#F7E5BC" i] ~ text[fill="#5E4814" i],
+  svg [fill="#F8EBCF" i] ~ text[fill="#3A2E12" i],
+  svg [fill="#F9E9C6" i] ~ text[fill="#3A2E12" i],
+  svg [fill="var(--surface-lite)"] ~ text[fill="#3A2E12" i]{fill:var(--confirm)}
 
   /* regulator tile map: grey state labels on the slate-tint tiles */
-  svg text[fill="#4C5C56" i]{fill:var(--know)}
-  svg text[fill="#A8A294" i]{fill:var(--muted)}
+  svg text[fill="#47606E" i]{fill:var(--know)}
+  svg text[fill="#74858B" i]{fill:var(--muted)}
 }

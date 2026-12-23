@@ -16,9 +16,9 @@ because they ship independently:
 
 | Stream | Versioned in | Footer stamp reads |
 |---|---|---|
-| `index.html` | header comment + `<meta name="version">` + footer line | `v1.10.0 · updated …` |
-| `glossary.html` | same three places | `Dictionary v1.3.2 · updated …` |
-| `regulators/*.html` | same three places; the pages move together on a minor, and a single page can take its own patches (Montana is at 1.2.4 while the rest sit at 1.2.0) | `Where to look it up v1.2.0 · updated …` |
+| `index.html` | header comment + `<meta name="version">` + footer line | `v2.0.0 · updated …` |
+| `glossary.html` | same three places | `Dictionary v2.0.0 · updated …` |
+| `regulators/*.html` | same three places; the pages move together on a minor, and a single page can take its own patches (Montana once ran to 1.2.4 while the rest sat at 1.2.0) | `Where to look it up v2.0.0 · updated …` |
 
 So entries are grouped by **date**, and each names the page versions it moved and
 the files it touched. Stylesheets and scripts (`css/`, `js/`) carry no version of
@@ -39,6 +39,84 @@ differently, Changed.
 ## Unreleased
 
 Nothing staged.
+
+---
+
+## 2026-12-23: Legal wording checked against the sources
+
+`index.html` 2.0.0 → **2.0.1** · `regulators/ohio.html` 2.0.0 → **2.0.1** ·
+`regulators/montana.html` 2.0.0 → **2.0.1** (patch)
+Files: `index.html` · `js/app.js` · `regulators/ohio.html` · `regulators/montana.html` ·
+`ROADMAP.md` · `CHANGELOG.md`
+
+**Fixed**
+
+- Allocation wells: the page treated the Austin court's 2023 *Opiela* opinion as
+  guidance on the books. The Texas Supreme Court vacated that judgment on January 31,
+  2025, when the case settled. Springer Ranch is now described as reading the owners'
+  own agreement.
+- Suspense and bankruptcy: the royalty owner's automatic lien is in Property Code
+  chapter 67 (since September 1, 2021), not the Business and Commerce Code.
+- BlueStone v. Randle: the costs that couldn't be deducted were the ones between the
+  well and the sale. The page said "downstream of the sale."
+- City of Crowley: the royalty was valued at the wellhead; "wellhead point of sale"
+  was wrong. Merriman: the land that didn't count was held on short-term leases.
+- Ohio: unitization takes consent from owners of at least 65% of the land area
+  (R.C. 1509.28), not more than 65% of the mineral rights.
+- Montana: monthly statements go to any refusing owner (82-11-202(2)(d)); the $5
+  address filing is for land in a trust proceeding (82-1-306); the 8.5% secondary
+  recovery rate applies only when oil averages under $54 (15-36-304(6)(c)).
+
+---
+
+## 2026-12-23: Redesign, rewrite, and scroll motion
+
+`index.html` 1.11.0 → **2.0.0** · `glossary.html` 1.4.0 → **2.0.0** ·
+`regulators/*.html` 1.3.0 → **2.0.0** (major)
+Files: all four stylesheets · `js/motion.js` (new) · `js/app.js` · `js/glossary.js` ·
+`js/regulators.js` · `index.html` · `glossary.html` · all 12 `regulators/*.html` ·
+`favicon.svg` · `sitemap.xml` · `ROADMAP.md` · `CHANGELOG.md`
+
+**Added**
+
+- `js/motion.js`, loaded last on every page. Sections and cards rise in as they
+  arrive, bars pour in from the left, table rows slide in one after another, and
+  timelines fill in as you read down them. A thin bar under the header shows how
+  far down the page you are.
+- A scroll scene at the top of Concept 01. The ground comes apart as you scroll:
+  the surface lifts off the minerals, the minerals split into the West 80 and East
+  80, then it closes back up and a well gets drilled. At night (dark mode) the sun
+  is a moon.
+- A production ranking on the regulator hub that starts alphabetical and sorts
+  itself when you reach it. Same EIA figures the state cards already carried. The
+  tile map also puts itself together on arrival.
+- An "Up next" card at the foot of each concept that opens the next one.
+
+**Changed**
+
+- New palette in `css/base.css`: pale sky page, white cards, honey topsoil, deep
+  blue minerals, with apricot and teal for the two owners. Dark mode is the same
+  land at night. Every inline SVG color was swapped to match, along with the
+  dark-mode selectors that remap them.
+- New type: Nunito for headings, Nunito Sans for text and labels. JetBrains Mono is
+  now only for figures. Most of the small all-caps labels are sentence case and
+  bigger.
+- Cards have soft shadows and round corners in place of outlines and colored left
+  borders. The graph-paper backgrounds are gone.
+- Copy rewritten on every page to be plainer and shorter. No em dashes left in
+  anything a reader sees. Several headlines changed. Figures, statutes, case cites,
+  form numbers and clause numbers did not.
+- "The point that trips everyone up" is now "A common mix-up."
+
+**Fixed**
+
+- Concept 02, step 1 drew a line down the middle of what it called one tract.
+- Lease timeline dots sat a few pixels off their line.
+- The dictionary's toolbar was inset twice, so it didn't line up with the cards.
+- The "Redflag" filter now reads "Red flags."
+
+**Notes.** All motion is off when the device asks for reduced motion, and with
+JavaScript off the scroll scene is a still picture with its captions listed below.
 
 ---
 
