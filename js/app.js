@@ -676,7 +676,7 @@
         },
         needed: {
           t: "What he had to show",
-          c: "That he had no reasonable way to keep running cattle on the 40 acres he owned. He never explained why pens couldn't be built somewhere else on that tract, and he owned a portable squeeze chute. The land he leased didn't count either way: the court looked only at the tract he owned. Summary judgment for XTO was affirmed."
+          c: "That he had no reasonable way to keep running cattle on the 40 acres he owned. He never explained why pens couldn't be built somewhere else on that tract, and he owned a portable squeeze chute. The other land he held on short-term leases didn't count either way: the court looked only at the tract he owned. Summary judgment for XTO was affirmed."
         }
       },
       "ac-coyote": {

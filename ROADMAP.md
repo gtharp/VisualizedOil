@@ -55,8 +55,8 @@ material lives, so the ladder never has to stop and explain another jurisdiction
   and offers an optional Venmo donation (embedded QR + payment link, `@George-Tharp`);
   support links also sit in the global footer and at the foot of Concept 01
 - **Versioning** — every page carries its own version, in three places each (header
-  comment, meta tags, footer line). Current: **v2.0.0** across `index.html`,
-  `glossary.html` and `regulators/`. The scheme is in build conventions below; the
+  comment, meta tags, footer line). Current: `index.html` **v2.0.1**, `glossary.html` and
+  `regulators/` **v2.0.0** (Ohio and Montana at **v2.0.1**). The scheme is in build conventions below; the
   history is in [`CHANGELOG.md`](./CHANGELOG.md)
 - **Wellbore gallery** — in progress; three diagrams ready to feature, not yet built
   into the site

@@ -42,6 +42,33 @@ Nothing staged.
 
 ---
 
+## 2026-12-23: Legal wording checked against the sources
+
+`index.html` 2.0.0 → **2.0.1** · `regulators/ohio.html` 2.0.0 → **2.0.1** ·
+`regulators/montana.html` 2.0.0 → **2.0.1** (patch)
+Files: `index.html` · `js/app.js` · `regulators/ohio.html` · `regulators/montana.html` ·
+`ROADMAP.md` · `CHANGELOG.md`
+
+**Fixed**
+
+- Allocation wells: the page treated the Austin court's 2023 *Opiela* opinion as
+  guidance on the books. The Texas Supreme Court vacated that judgment on January 31,
+  2025, when the case settled. Springer Ranch is now described as reading the owners'
+  own agreement.
+- Suspense and bankruptcy: the royalty owner's automatic lien is in Property Code
+  chapter 67 (since September 1, 2021), not the Business and Commerce Code.
+- BlueStone v. Randle: the costs that couldn't be deducted were the ones between the
+  well and the sale. The page said "downstream of the sale."
+- City of Crowley: the royalty was valued at the wellhead; "wellhead point of sale"
+  was wrong. Merriman: the land that didn't count was held on short-term leases.
+- Ohio: unitization takes consent from owners of at least 65% of the land area
+  (R.C. 1509.28), not more than 65% of the mineral rights.
+- Montana: monthly statements go to any refusing owner (82-11-202(2)(d)); the $5
+  address filing is for land in a trust proceeding (82-1-306); the 8.5% secondary
+  recovery rate applies only when oil averages under $54 (15-36-304(6)(c)).
+
+---
+
 ## 2026-12-23: Redesign, rewrite, and scroll motion
 
 `index.html` 1.11.0 → **2.0.0** · `glossary.html` 1.4.0 → **2.0.0** ·
